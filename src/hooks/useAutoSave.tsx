@@ -16,7 +16,7 @@ export const useAutoSave = ({
   debounceMs = 1000,
   onSave 
 }: UseAutoSaveOptions) => {
-  const saveTimeoutRef = useRef<NodeJS.Timeout>();
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
   const lastSavedRef = useRef<string>('');
   const draftIdRef = useRef<string>();
   const isSavingRef = useRef(false);

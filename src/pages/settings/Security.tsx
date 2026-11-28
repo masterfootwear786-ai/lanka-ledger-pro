@@ -248,12 +248,21 @@ export default function Security() {
       bills: 'protect_bill_delete',
       suppliers: 'protect_supplier_delete',
       items: 'protect_item_delete',
-    };
+    } as const;
+
+    const payload: {
+      protect_invoice_delete?: boolean;
+      protect_order_delete?: boolean;
+      protect_customer_delete?: boolean;
+      protect_bill_delete?: boolean;
+      protect_supplier_delete?: boolean;
+      protect_item_delete?: boolean;
+    } = { [columnMap[module]]: enabled };
 
     try {
       const { error } = await supabase
         .from('companies')
-        .update({ [columnMap[module]]: enabled })
+        .update(payload)
         .eq('id', companyId);
 
       if (error) throw error;

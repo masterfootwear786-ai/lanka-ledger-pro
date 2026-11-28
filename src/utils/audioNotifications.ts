@@ -3,7 +3,7 @@ class AudioNotifications {
   private audioContext: AudioContext | null = null;
   private isPlaying: Map<string, boolean> = new Map();
   private oscillators: Map<string, OscillatorNode> = new Map();
-  private intervals: Map<string, NodeJS.Timeout> = new Map();
+  private intervals: Map<string, ReturnType<typeof setTimeout>> = new Map();
 
   private getContext(): AudioContext {
     if (!this.audioContext || this.audioContext.state === 'closed') {

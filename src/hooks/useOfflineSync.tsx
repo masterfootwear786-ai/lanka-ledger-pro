@@ -12,7 +12,7 @@ export const useOfflineSync = () => {
   const [isSyncing, setIsSyncing] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
   const { toast } = useToast();
-  const syncTimeoutRef = useRef<NodeJS.Timeout>();
+  const syncTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
   const lastToastRef = useRef<number>(0);
   const isInitializedRef = useRef(false);
 

@@ -46,13 +46,13 @@ export const useVoiceCall = () => {
   const remoteAudio = useRef<HTMLAudioElement | null>(null);
   const remoteStream = useRef<MediaStream | null>(null);
   const callLogId = useRef<string | null>(null);
-  const durationInterval = useRef<NodeJS.Timeout | null>(null);
+  const durationInterval = useRef<ReturnType<typeof setTimeout> | null>(null);
   const signalingChannel = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const iceCandidatesQueue = useRef<RTCIceCandidateInit[]>([]);
   const localIceCandidates = useRef<RTCIceCandidateInit[]>([]); // Store local ICE candidates to resend
   const isSubscribed = useRef<boolean>(false);
   const callStatusRef = useRef<CallStatus>('idle');
-  const connectionFailTimer = useRef<NodeJS.Timeout | null>(null);
+  const connectionFailTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endCallRef = useRef<() => void>(() => {});
   const isCleaningUp = useRef<boolean>(false);
   const answererReady = useRef<boolean>(false);
