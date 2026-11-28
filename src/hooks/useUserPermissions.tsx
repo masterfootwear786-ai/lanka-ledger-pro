@@ -103,6 +103,7 @@ export type SubModuleName = string;
 // Route to permission mapping
 export const ROUTE_PERMISSION_MAP: Record<string, { module: ModuleName; subModule?: string }> = {
   '/': { module: 'dashboard' },
+  '/dashboard': { module: 'dashboard' },
   '/purchasing/hot-selling': { module: 'hot_selling' },
   '/send-documents': { module: 'send_documents' },
   // Sales
@@ -126,6 +127,7 @@ export const ROUTE_PERMISSION_MAP: Record<string, { module: ModuleName; subModul
   '/purchasing/suppliers': { module: 'purchasing', subModule: 'suppliers' },
   // Inventory
   '/inventory/items': { module: 'inventory', subModule: 'items' },
+  '/inventory/stock': { module: 'inventory', subModule: 'main_stock' },
   '/inventory/main-stock': { module: 'inventory', subModule: 'main_stock' },
   '/inventory/lorry-stock': { module: 'inventory', subModule: 'lorry_stock' },
   '/inventory/warehouse': { module: 'inventory', subModule: 'warehouse' },

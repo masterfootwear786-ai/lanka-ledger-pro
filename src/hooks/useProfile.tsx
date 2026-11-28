@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useId } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -15,6 +15,7 @@ export interface UserProfile {
 
 export const useProfile = () => {
   const { user } = useAuth();
+  const channelSuffix = useId();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -51,7 +52,7 @@ export const useProfile = () => {
     if (!user) return undefined;
 
     const channel = supabase
-      .channel(`profile-${user.id}`)
+      .channel(`profile-${user.id}-${channelSuffix}`)
       .on(
         'postgres_changes',
         {
@@ -71,7 +72,7 @@ export const useProfile = () => {
         supabase.removeChannel(channel);
       }
     };
-  }, [user]);
+  }, [user, channelSuffix]);
 
   return { profile, loading, refetch: fetchProfile };
 };

@@ -13,6 +13,8 @@ import {
   Flame,
   UserCircle,
   MessageCircle,
+  LayoutGrid,
+  Boxes,
 } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -33,6 +35,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useUserPermissions, ModuleName } from '@/hooks/useUserPermissions';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import { Badge } from '@/components/ui/badge';
+import { useWorkspace } from '@/contexts/WorkspaceContext';
+import { isRouteInWorkspace } from '@/lib/workspaces';
 
 // Map URL paths to sub-module keys
 const URL_TO_SUBMODULE: Record<string, { module: ModuleName; subModule: string }> = {
@@ -51,6 +55,7 @@ const URL_TO_SUBMODULE: Record<string, { module: ModuleName; subModule: string }
   '/purchasing/cheques': { module: 'purchasing', subModule: 'supplier_cheques' },
   '/purchasing/suppliers': { module: 'purchasing', subModule: 'suppliers' },
   '/inventory/items': { module: 'inventory', subModule: 'items' },
+  '/inventory/stock': { module: 'inventory', subModule: 'main_stock' },
   '/inventory/main-stock': { module: 'inventory', subModule: 'main_stock' },
   '/inventory/lorry-stock': { module: 'inventory', subModule: 'lorry_stock' },
   '/inventory/warehouse': { module: 'inventory', subModule: 'warehouse' },
@@ -69,6 +74,7 @@ export function AppSidebar() {
   const location = useLocation();
   const { canView, hasAnyPermission, isAdmin, loading: permissionsLoading } = useUserPermissions();
   const { unreadCount } = useUnreadMessages();
+  const { activeWorkspace } = useWorkspace();
   
   // Track which section is currently open (only one at a time)
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -105,6 +111,7 @@ export function AppSidebar() {
 
   // Check if user can access a specific URL
   const canAccessUrl = (url: string): boolean => {
+    if (!activeWorkspace || !isRouteInWorkspace(url, activeWorkspace)) return false;
     if (isAdmin) return true;
     
     const mapping = URL_TO_SUBMODULE[url];
@@ -115,7 +122,7 @@ export function AppSidebar() {
   };
 
   const allMainMenuItems = [
-    { title: t('app.dashboard'), url: '/', icon: LayoutDashboard, module: 'dashboard' as ModuleName },
+    { title: t('app.dashboard'), url: '/dashboard', icon: LayoutDashboard, module: 'dashboard' as ModuleName },
     { title: 'Hot Selling', url: '/purchasing/hot-selling', icon: Flame, module: 'hot_selling' as ModuleName },
     { title: 'Send Documents', url: '/send-documents', icon: Send, module: 'send_documents' as ModuleName },
   ];
@@ -126,8 +133,10 @@ export function AppSidebar() {
   // Filter main menu items based on permissions
   const mainMenuItems = useMemo(() => {
     if (permissionsLoading) return [];
-    return allMainMenuItems.filter(item => isAdmin || hasAnyPermission(item.module));
-  }, [permissionsLoading, isAdmin, hasAnyPermission, t]);
+    return allMainMenuItems.filter(item =>
+      activeWorkspace && isRouteInWorkspace(item.url, activeWorkspace) && (isAdmin || hasAnyPermission(item.module))
+    );
+  }, [permissionsLoading, isAdmin, hasAnyPermission, t, activeWorkspace]);
 
   const salesItems = [
     { title: 'Orders', url: '/sales/orders' },
@@ -154,6 +163,10 @@ export function AppSidebar() {
 
   const inventoryItems = [
     { title: t('inventory.items'), url: '/inventory/items' },
+  ];
+
+  const stockItems = [
+    { title: 'Stock Management', url: '/inventory/stock' },
     { title: 'Main Stock', url: '/inventory/main-stock' },
     { title: 'Lorry Stock', url: '/inventory/lorry-stock' },
     { title: 'Warehouse', url: '/inventory/warehouse' },
@@ -177,6 +190,7 @@ export function AppSidebar() {
     customers: 'customers',
     purchasing: 'purchasing',
     inventory: 'inventory',
+    stock: 'inventory',
     accounting: 'accounting',
     reports: 'reports',
   };
@@ -186,6 +200,7 @@ export function AppSidebar() {
     { id: 'customers', title: 'Customers', icon: Users, items: customerItems },
     { id: 'purchasing', title: t('app.purchasing'), icon: ShoppingBag, items: purchasingItems },
     { id: 'inventory', title: t('app.inventory'), icon: Package, items: inventoryItems },
+    { id: 'stock', title: 'Stock Management', icon: Boxes, items: stockItems },
     { id: 'accounting', title: 'Expenses and Other', icon: BookOpen, items: accountingItems },
     { id: 'reports', title: t('app.reports'), icon: FileText, items: reportItems },
   ];
@@ -210,7 +225,7 @@ export function AppSidebar() {
         // Only show section if it has at least one accessible item
         return section.items.length > 0;
       });
-  }, [permissionsLoading, isAdmin, canView, t]);
+  }, [permissionsLoading, isAdmin, canView, t, activeWorkspace]);
 
   // Auto-open section based on current route
   useEffect(() => {
@@ -260,6 +275,22 @@ export function AppSidebar() {
         {/* Main Menu Items */}
         <SidebarGroup className="py-2">
           <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <NavLink
+                  to="/"
+                  className={({ isActive }) => cn(
+                    "water-ripple flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200",
+                    isActive
+                      ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-lg"
+                      : "text-sidebar-foreground/80 hover:text-sidebar-foreground"
+                  )}
+                >
+                  <LayoutGrid className="h-4 w-4 shrink-0 z-10" />
+                  {!collapsed && <span>Workspaces</span>}
+                </NavLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
             {mainMenuItems.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild>
@@ -278,7 +309,8 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            {/* Communications - Always visible */}
+            {/* Communications is available in Chat and Admin workspaces */}
+            {activeWorkspace && isRouteInWorkspace('/communications', activeWorkspace) && (
             <SidebarMenuItem>
               <SidebarMenuButton asChild>
                 <NavLink 
@@ -314,6 +346,7 @@ export function AppSidebar() {
                 </NavLink>
               </SidebarMenuButton>
             </SidebarMenuItem>
+            )}
           </SidebarMenu>
         </SidebarGroup>
 
@@ -391,7 +424,7 @@ export function AppSidebar() {
                 </NavLink>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            {hasAnyPermission('settings') && (
+            {activeWorkspace === 'admin' && hasAnyPermission('settings') && (
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
                   <NavLink 

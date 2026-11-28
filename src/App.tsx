@@ -5,6 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { VoiceCallProvider } from "@/contexts/VoiceCallContext";
+import { WorkspaceProvider, useWorkspace } from "@/contexts/WorkspaceContext";
+import WorkspaceSelector from "@/pages/WorkspaceSelector";
+import { isRouteInWorkspace } from "@/lib/workspaces";
 import { ThemeProvider } from "next-themes";
 import "./i18n/config";
 import Auth from "./pages/Auth";
@@ -77,9 +80,10 @@ import { IncomingCallDialog } from "./components/IncomingCallDialog";
 const queryClient = new QueryClient();
 
 // Protected route wrapper
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+const ProtectedRoute = ({ children, standalone = false }: { children: React.ReactNode; standalone?: boolean }) => {
   const { user, loading: authLoading } = useAuth();
   const { roles, loading: rolesLoading } = useUserRole();
+  const { activeWorkspace } = useWorkspace();
   const location = useLocation();
   
   // Always call hooks in consistent order
@@ -99,6 +103,14 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (roles.length === 0) {
     return <WaitingPermissions />;
   }
+
+  if (standalone) {
+    return <>{children}</>;
+  }
+
+  if (!activeWorkspace || !isRouteInWorkspace(location.pathname, activeWorkspace)) {
+    return <Navigate to="/" replace />;
+  }
   
   return <Layout>{children}</Layout>;
 };
@@ -112,12 +124,14 @@ const App = () => (
         <UpdateNotification />
         <BrowserRouter>
           <AuthProvider>
+            <WorkspaceProvider>
             <VoiceCallProvider>
               <IncomingCallDialog />
               <Routes>
                 <Route path="/install" element={<Install />} />
                 <Route path="/auth" element={<Auth />} />
-                <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+                <Route path="/" element={<ProtectedRoute standalone><WorkspaceSelector /></ProtectedRoute>} />
+                <Route path="/dashboard" element={<ProtectedRoute><PermissionGuard module="dashboard"><Dashboard /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/send-documents" element={<ProtectedRoute><SendDocuments /></ProtectedRoute>} />
                 <Route path="/communications" element={<ProtectedRoute><Communications /></ProtectedRoute>} />
@@ -186,6 +200,7 @@ const App = () => (
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </VoiceCallProvider>
+            </WorkspaceProvider>
           </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>

@@ -1,4 +1,4 @@
-import { Moon, Sun, LogOut, Globe, Sparkles } from 'lucide-react';
+import { Moon, Sun, LogOut, Globe, Sparkles, LayoutGrid } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -11,11 +11,14 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useWorkspace } from '@/contexts/WorkspaceContext';
+import { WORKSPACE_LABELS } from '@/lib/workspaces';
 
 export const TopBar = () => {
   const { theme, setTheme } = useTheme();
   const { t, i18n } = useTranslation();
   const { signOut, user } = useAuth();
+  const { activeWorkspace } = useWorkspace();
   const navigate = useNavigate();
 
   const handleLanguageChange = (lang: string) => {
@@ -43,6 +46,16 @@ export const TopBar = () => {
       </div>
       
       <div className="flex items-center gap-1 md:gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => navigate('/')}
+          className="gap-2 border-primary/20 bg-primary/5 hover:bg-primary/10"
+        >
+          <LayoutGrid className="h-4 w-4 text-primary" />
+          <span className="hidden md:inline">{activeWorkspace ? WORKSPACE_LABELS[activeWorkspace] : 'Workspaces'}</span>
+        </Button>
+
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button 
