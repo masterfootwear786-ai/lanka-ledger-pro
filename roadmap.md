@@ -1,7 +1,7 @@
-# Workspace selection
+# Selected security fixes
 
-- [x] Add the five-tile workspace selector shown immediately after login.
-- [x] Filter navigation and direct routes for Sales, Store, Chat, Office, and Admin.
-- [x] Keep Admin access restricted to administrators with every feature available.
-- [x] Add workspace-switching controls and preserve the selection during the session.
-- [x] Test workspace rules and verify the login-to-workspace flow in the preview.
+- [x] Enable leaked-password checks for sign-up and password changes.
+- [x] Restrict company creation to the creating signed-in user.
+- [x] Limit currency reads to signed-in users.
+- [x] Bind the five flagged storage policies to authenticated file owners.
+- [x] Re-scan, verify application flows, and mark only the selected findings fixed.
