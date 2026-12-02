@@ -1,7 +1,6 @@
-# Selected security fixes
+# Sales stock availability
 
-- [x] Enable leaked-password checks for sign-up and password changes.
-- [x] Restrict company creation to the creating signed-in user.
-- [x] Limit currency reads to signed-in users.
-- [x] Bind the five flagged storage policies to authenticated file owners.
-- [x] Re-scan, verify application flows, and mark only the selected findings fixed.
+- [ ] Add a read-only Stock page to Sales with Art No, colour and size quantities.
+- [ ] Support combined, Lorry and Warehouse stock views without editing controls.
+- [ ] Add the Sales menu entry, route and permission mapping.
+- [ ] Test stock calculations and verify the page in the Sales workspace.

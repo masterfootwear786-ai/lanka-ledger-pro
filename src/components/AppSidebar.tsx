@@ -39,8 +39,9 @@ import { useWorkspace } from '@/contexts/WorkspaceContext';
 import { isRouteInWorkspace } from '@/lib/workspaces';
 
 // Map URL paths to sub-module keys
-const URL_TO_SUBMODULE: Record<string, { module: ModuleName; subModule: string }> = {
+const URL_TO_SUBMODULE: Record<string, { module: ModuleName; subModule?: string }> = {
   '/sales/orders': { module: 'sales', subModule: 'orders' },
+  '/sales/stock': { module: 'sales' },
   '/sales/invoices': { module: 'sales', subModule: 'invoices' },
   '/sales/return-notes': { module: 'sales', subModule: 'return_notes' },
   '/sales/receipts': { module: 'sales', subModule: 'receipts' },
@@ -139,6 +140,7 @@ export function AppSidebar() {
   }, [permissionsLoading, isAdmin, hasAnyPermission, t, activeWorkspace]);
 
   const salesItems = [
+    { title: 'Stock', url: '/sales/stock' },
     { title: 'Orders', url: '/sales/orders' },
     { title: t('sales.invoices'), url: '/sales/invoices' },
     { title: 'Return Notes', url: '/sales/return-notes' },

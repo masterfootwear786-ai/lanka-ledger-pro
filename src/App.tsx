@@ -36,6 +36,7 @@ import CustomerProfiles from "./pages/sales/CustomerProfiles";
 import CustomerOutstanding from "./pages/sales/CustomerOutstanding";
 import ReturnNotes from "./pages/sales/ReturnNotes";
 import Orders from "./pages/sales/Orders";
+import StockAvailability from "./pages/sales/StockAvailability";
 
 import Receipts from "./pages/sales/Receipts";
 import Cheques from "./pages/sales/Cheques";
@@ -142,6 +143,7 @@ const App = () => (
                 <Route path="/accounting" element={<ProtectedRoute><PermissionGuard module="accounting"><Accounting /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/reports" element={<ProtectedRoute><PermissionGuard module="reports"><Reports /></PermissionGuard></ProtectedRoute>} />
                 {/* Sales routes */}
+                <Route path="/sales/stock" element={<ProtectedRoute><PermissionGuard module="sales"><StockAvailability /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/sales/orders" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders"><Orders /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/sales/orders/create" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders" permission="create"><CreateInvoice /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/sales/orders/edit/:id" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders" permission="edit"><CreateInvoice /></PermissionGuard></ProtectedRoute>} />

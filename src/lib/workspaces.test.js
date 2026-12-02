@@ -19,6 +19,8 @@ describe('workspace access rules', () => {
 
   test('sales contains sales and customer work but not inventory or settings', () => {
     expect(isRouteInWorkspace('/sales/orders/create', 'sales')).toBe(true);
+    expect(isRouteInWorkspace('/sales/stock', 'sales')).toBe(true);
+    expect(isRouteInWorkspace('/sales/stock', 'store')).toBe(false);
     expect(isRouteInWorkspace('/sales/customers/customer-1', 'sales')).toBe(true);
     expect(isRouteInWorkspace('/accounting/turns', 'sales')).toBe(true);
     expect(isRouteInWorkspace('/inventory/items', 'sales')).toBe(false);
@@ -37,6 +39,7 @@ describe('workspace access rules', () => {
     expect(isRouteInWorkspace('/accounting/expenses', 'office')).toBe(true);
     expect(isRouteInWorkspace('/reports/profit-loss', 'office')).toBe(true);
     expect(isRouteInWorkspace('/inventory/stock', 'office')).toBe(false);
+    expect(isRouteInWorkspace('/sales/stock', 'office')).toBe(false);
     expect(isRouteInWorkspace('/settings/users', 'office')).toBe(false);
   });
 
