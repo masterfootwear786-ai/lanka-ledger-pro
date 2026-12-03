@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Users, Receipt, CreditCard, ClipboardList } from "lucide-react";
+import { FileText, Users, Receipt, CreditCard, ClipboardList, Boxes } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -9,6 +9,13 @@ export default function Sales() {
   const { t } = useTranslation();
 
   const salesModules = [
+    {
+      title: "Stock",
+      description: "Check available stock by Art No and size",
+      icon: Boxes,
+      path: "/sales/stock",
+      color: "text-emerald-500"
+    },
     {
       title: t("sales.invoices"),
       description: "Create and manage sales invoices",
