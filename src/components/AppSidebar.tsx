@@ -124,6 +124,7 @@ export function AppSidebar() {
 
   const allMainMenuItems = [
     { title: t('app.dashboard'), url: '/dashboard', icon: LayoutDashboard, module: 'dashboard' as ModuleName },
+    { title: 'Stock', url: '/sales/stock', icon: Boxes, module: 'sales' as ModuleName },
     { title: 'Hot Selling', url: '/purchasing/hot-selling', icon: Flame, module: 'hot_selling' as ModuleName },
     { title: 'Send Documents', url: '/send-documents', icon: Send, module: 'send_documents' as ModuleName },
   ];
@@ -140,7 +141,6 @@ export function AppSidebar() {
   }, [permissionsLoading, isAdmin, hasAnyPermission, t, activeWorkspace]);
 
   const salesItems = [
-    { title: 'Stock', url: '/sales/stock' },
     { title: 'Orders', url: '/sales/orders' },
     { title: t('sales.invoices'), url: '/sales/invoices' },
     { title: 'Return Notes', url: '/sales/return-notes' },
