@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeQty } from "@/components/inventory/SizeQty";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -298,43 +299,43 @@ export default function Stock() {
                           <TableCell
                             className={`text-center ${stock.size_39 < 0 ? "text-red-600 font-bold" : stock.size_39 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_39}
+                            <SizeQty code={stock.code} column="39" qty={stock.size_39} />
                             {stock.size_39 > 0 && stock.size_39 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell
                             className={`text-center ${stock.size_40 < 0 ? "text-red-600 font-bold" : stock.size_40 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_40}
+                            <SizeQty code={stock.code} column="40" qty={stock.size_40} />
                             {stock.size_40 > 0 && stock.size_40 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell
                             className={`text-center ${stock.size_41 < 0 ? "text-red-600 font-bold" : stock.size_41 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_41}
+                            <SizeQty code={stock.code} column="41" qty={stock.size_41} />
                             {stock.size_41 > 0 && stock.size_41 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell
                             className={`text-center ${stock.size_42 < 0 ? "text-red-600 font-bold" : stock.size_42 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_42}
+                            <SizeQty code={stock.code} column="42" qty={stock.size_42} />
                             {stock.size_42 > 0 && stock.size_42 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell
                             className={`text-center ${stock.size_43 < 0 ? "text-red-600 font-bold" : stock.size_43 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_43}
+                            <SizeQty code={stock.code} column="43" qty={stock.size_43} />
                             {stock.size_43 > 0 && stock.size_43 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell
                             className={`text-center ${stock.size_44 < 0 ? "text-red-600 font-bold" : stock.size_44 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_44}
+                            <SizeQty code={stock.code} column="44" qty={stock.size_44} />
                             {stock.size_44 > 0 && stock.size_44 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell
                             className={`text-center ${stock.size_45 < 0 ? "text-red-600 font-bold" : stock.size_45 < stock.lowStockThreshold ? "text-orange-600 font-bold" : ""}`}
                           >
-                            {stock.size_45}
+                            <SizeQty code={stock.code} column="45" qty={stock.size_45} />
                             {stock.size_45 > 0 && stock.size_45 < stock.lowStockThreshold && " ⚠️"}
                           </TableCell>
                           <TableCell className="text-right">

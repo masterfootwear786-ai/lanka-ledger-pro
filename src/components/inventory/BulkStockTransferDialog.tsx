@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeQty } from "@/components/inventory/SizeQty";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -218,7 +219,7 @@ export function BulkStockTransferDialog({ open, onOpenChange, selectedItems, onS
                         return (
                           <TableCell key={size} className="p-1">
                             <div className="space-y-1">
-                              <div className="text-xs text-green-600 text-center">{maxQty}</div>
+                              <div className="text-xs text-green-600 text-center"><SizeQty code={item.code} column={size} qty={maxQty} /></div>
                               <Input
                                 type="number"
                                 min="0"

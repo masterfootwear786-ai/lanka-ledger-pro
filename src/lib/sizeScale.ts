@@ -64,3 +64,39 @@ export function scaleFromArtNo(artNo: unknown): SizeScale | null {
 export function itemScale(artNo: unknown, stored: unknown): SizeScale {
   return scaleFromArtNo(artNo) ?? normalizeScale(stored);
 }
+
+/** Art No part of a line description such as "AJ105 - Black". */
+export function artNoOf(description: unknown): string {
+  return String(description ?? '').split(' - ')[0].trim();
+}
+
+/**
+ * Text for one stored size column in a list or print: "-" when empty or unused by the item's range,
+ * the plain quantity for 39–45 items, and "qty (size)" for other ranges so the real size stays visible.
+ */
+export function sizeText(artNo: unknown, column: SizeColumn | number, qty: unknown, stored?: unknown): string {
+  const scale = itemScale(artNo, stored);
+  const label = sizeLabel(scale, String(column) as SizeColumn);
+  const n = Number(qty) || 0;
+  if (label === null || n === 0) return '-';
+  return scale === '39-45' ? String(n) : `${n} (${label})`;
+}
+
+/** Spreadsheet value for a size column: numbers for 39–45 items, "qty (size)" for other ranges. */
+export function sizeExport(artNo: unknown, column: SizeColumn | number, qty: unknown, stored?: unknown): number | string {
+  const scale = itemScale(artNo, stored);
+  const n = Number(qty) || 0;
+  if (scale === '39-45') return n;
+  const text = sizeText(artNo, column, qty, stored);
+  return text === '-' ? 0 : text;
+}
+
+/** Stock list text: keeps zero and negative counts, adds the real size for non 39–45 ranges. */
+export function stockSizeText(code: unknown, column: SizeColumn | number, qty: unknown, stored?: unknown): string {
+  const scale = itemScale(code, stored);
+  const n = Number(qty) || 0;
+  const label = sizeLabel(scale, String(column) as SizeColumn);
+  if (scale === '39-45') return String(n);
+  if (label === null) return n ? String(n) : '–';
+  return `${n} (${label})`;
+}

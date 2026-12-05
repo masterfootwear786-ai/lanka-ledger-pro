@@ -21,3 +21,10 @@ describe('size scale', () => {
   });
   test('bill shows gents before ladies', () => expect(scaleOrder('6-10')).toBeLessThan(scaleOrder('36-40')));
 });
+
+import { sizeText, artNoOf } from './sizeScale.ts';
+describe('size text in lists', () => {
+  test('AJ106 column 39 is size 6', () => expect(sizeText(artNoOf('AJ106 - Black'), 39, 3)).toBe('3 (6)'));
+  test('AJ105 column 45 is unused', () => expect(sizeText('AJ105', '45', 2)).toBe('-'));
+  test('standard items show the plain quantity', () => expect(sizeText('MA110', 41, 4)).toBe('4'));
+});

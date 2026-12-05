@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { PasswordPromptDialog } from "@/components/PasswordPromptDialog";
 import { useActionPassword } from "@/hooks/useActionPassword";
 import { exportToExcel } from "@/lib/export";
+import { artNoOf, sizeExport, sizeText } from "@/lib/sizeScale";
 import {
   Table,
   TableBody,
@@ -289,13 +290,13 @@ export default function Orders() {
                   ${Object.values(groupedLines).map((line: any) => `
                     <tr>
                       <td>${line.description}</td>
-                      <td class="size-col">${line.sizes[39] || '-'}</td>
-                      <td class="size-col">${line.sizes[40] || '-'}</td>
-                      <td class="size-col">${line.sizes[41] || '-'}</td>
-                      <td class="size-col">${line.sizes[42] || '-'}</td>
-                      <td class="size-col">${line.sizes[43] || '-'}</td>
-                      <td class="size-col">${line.sizes[44] || '-'}</td>
-                      <td class="size-col">${line.sizes[45] || '-'}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 39, line.sizes[39])}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 40, line.sizes[40])}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 41, line.sizes[41])}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 42, line.sizes[42])}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 43, line.sizes[43])}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 44, line.sizes[44])}</td>
+                      <td class="size-col">${sizeText(artNoOf(line.description), 45, line.sizes[45])}</td>
                       <td>${line.unit_price?.toFixed(2)}</td>
                       <td>${line.line_total?.toFixed(2)}</td>
                     </tr>
@@ -427,13 +428,13 @@ export default function Orders() {
         const totalPairs = line.sizes[39] + line.sizes[40] + line.sizes[41] + line.sizes[42] + line.sizes[43] + line.sizes[44] + line.sizes[45];
         return [
           line.description,
-          line.sizes[39] || "-",
-          line.sizes[40] || "-",
-          line.sizes[41] || "-",
-          line.sizes[42] || "-",
-          line.sizes[43] || "-",
-          line.sizes[44] || "-",
-          line.sizes[45] || "-",
+          sizeText(artNoOf(line.description), 39, line.sizes[39]),
+          sizeText(artNoOf(line.description), 40, line.sizes[40]),
+          sizeText(artNoOf(line.description), 41, line.sizes[41]),
+          sizeText(artNoOf(line.description), 42, line.sizes[42]),
+          sizeText(artNoOf(line.description), 43, line.sizes[43]),
+          sizeText(artNoOf(line.description), 44, line.sizes[44]),
+          sizeText(artNoOf(line.description), 45, line.sizes[45]),
           totalPairs,
           line.unit_price?.toFixed(2),
           line.line_total?.toFixed(2),
@@ -754,13 +755,13 @@ export default function Orders() {
       const row: any = {
         "Art No": item.artNo,
         "Color": item.color,
-        "Size 39": item.sizes[39] || 0,
-        "Size 40": item.sizes[40] || 0,
-        "Size 41": item.sizes[41] || 0,
-        "Size 42": item.sizes[42] || 0,
-        "Size 43": item.sizes[43] || 0,
-        "Size 44": item.sizes[44] || 0,
-        "Size 45": item.sizes[45] || 0,
+        "Size 39": sizeExport(item.artNo, 39, item.sizes[39]),
+        "Size 40": sizeExport(item.artNo, 40, item.sizes[40]),
+        "Size 41": sizeExport(item.artNo, 41, item.sizes[41]),
+        "Size 42": sizeExport(item.artNo, 42, item.sizes[42]),
+        "Size 43": sizeExport(item.artNo, 43, item.sizes[43]),
+        "Size 44": sizeExport(item.artNo, 44, item.sizes[44]),
+        "Size 45": sizeExport(item.artNo, 45, item.sizes[45]),
         "Total Pairs": item.totalPairs,
       };
       if (showPriceTotal) {
@@ -826,13 +827,13 @@ export default function Orders() {
       const row: any[] = [
         item.artNo,
         item.color,
-        item.sizes[39] || "-",
-        item.sizes[40] || "-",
-        item.sizes[41] || "-",
-        item.sizes[42] || "-",
-        item.sizes[43] || "-",
-        item.sizes[44] || "-",
-        item.sizes[45] || "-",
+        sizeText(item.artNo, 39, item.sizes[39]),
+        sizeText(item.artNo, 40, item.sizes[40]),
+        sizeText(item.artNo, 41, item.sizes[41]),
+        sizeText(item.artNo, 42, item.sizes[42]),
+        sizeText(item.artNo, 43, item.sizes[43]),
+        sizeText(item.artNo, 44, item.sizes[44]),
+        sizeText(item.artNo, 45, item.sizes[45]),
         item.totalPairs,
       ];
       if (showPriceTotal) {
@@ -965,13 +966,13 @@ export default function Orders() {
                 <tr>
                   <td>${item.artNo}</td>
                   <td>${item.color}</td>
-                  <td class="size-col">${item.sizes[39] || '-'}</td>
-                  <td class="size-col">${item.sizes[40] || '-'}</td>
-                  <td class="size-col">${item.sizes[41] || '-'}</td>
-                  <td class="size-col">${item.sizes[42] || '-'}</td>
-                  <td class="size-col">${item.sizes[43] || '-'}</td>
-                  <td class="size-col">${item.sizes[44] || '-'}</td>
-                  <td class="size-col">${item.sizes[45] || '-'}</td>
+                  <td class="size-col">${sizeText(item.artNo, 39, item.sizes[39])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 40, item.sizes[40])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 41, item.sizes[41])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 42, item.sizes[42])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 43, item.sizes[43])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 44, item.sizes[44])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 45, item.sizes[45])}</td>
                   <td class="size-col" style="font-weight: bold;">${item.totalPairs}</td>
                   ${showPriceTotal ? `<td style="text-align: right;">${item.unitPrice.toFixed(2)}</td>
                   <td style="text-align: right;">${item.lineTotal.toFixed(2)}</td>` : ''}
@@ -1345,13 +1346,13 @@ export default function Orders() {
                             <TableCell className="font-mono border-r">{group.artNo}</TableCell>
                             <TableCell className="border-r">{group.description}</TableCell>
                             <TableCell className="text-center border-r">{group.color}</TableCell>
-                            <TableCell className="bg-primary/5 text-center border-r">{group.size_39 || "-"}</TableCell>
-                            <TableCell className="text-center border-r">{group.size_40 || "-"}</TableCell>
-                            <TableCell className="bg-primary/5 text-center border-r">{group.size_41 || "-"}</TableCell>
-                            <TableCell className="text-center border-r">{group.size_42 || "-"}</TableCell>
-                            <TableCell className="bg-primary/5 text-center border-r">{group.size_43 || "-"}</TableCell>
-                            <TableCell className="text-center border-r">{group.size_44 || "-"}</TableCell>
-                            <TableCell className="bg-primary/5 text-center border-r">{group.size_45 || "-"}</TableCell>
+                            <TableCell className="bg-primary/5 text-center border-r">{sizeText(group.artNo, 39, group.size_39)}</TableCell>
+                            <TableCell className="text-center border-r">{sizeText(group.artNo, 40, group.size_40)}</TableCell>
+                            <TableCell className="bg-primary/5 text-center border-r">{sizeText(group.artNo, 41, group.size_41)}</TableCell>
+                            <TableCell className="text-center border-r">{sizeText(group.artNo, 42, group.size_42)}</TableCell>
+                            <TableCell className="bg-primary/5 text-center border-r">{sizeText(group.artNo, 43, group.size_43)}</TableCell>
+                            <TableCell className="text-center border-r">{sizeText(group.artNo, 44, group.size_44)}</TableCell>
+                            <TableCell className="bg-primary/5 text-center border-r">{sizeText(group.artNo, 45, group.size_45)}</TableCell>
                             <TableCell className="text-center font-semibold border-r">{group.totalPairs}</TableCell>
                             <TableCell className="text-right border-r">
                               {group.unitPrice ? group.unitPrice.toFixed(2) : "0.00"}
@@ -1620,13 +1621,13 @@ export default function Orders() {
                             <TableCell className="text-xs font-mono">{group.artNo}</TableCell>
                             <TableCell className="text-xs">{group.description}</TableCell>
                             <TableCell className="text-xs text-center">{group.color}</TableCell>
-                            <TableCell className="text-xs text-center bg-primary/5">{group.size_39 || "-"}</TableCell>
-                            <TableCell className="text-xs text-center">{group.size_40 || "-"}</TableCell>
-                            <TableCell className="text-xs text-center bg-primary/5">{group.size_41 || "-"}</TableCell>
-                            <TableCell className="text-xs text-center">{group.size_42 || "-"}</TableCell>
-                            <TableCell className="text-xs text-center bg-primary/5">{group.size_43 || "-"}</TableCell>
-                            <TableCell className="text-xs text-center">{group.size_44 || "-"}</TableCell>
-                            <TableCell className="text-xs text-center bg-primary/5">{group.size_45 || "-"}</TableCell>
+                            <TableCell className="text-xs text-center bg-primary/5">{sizeText(group.artNo, 39, group.size_39)}</TableCell>
+                            <TableCell className="text-xs text-center">{sizeText(group.artNo, 40, group.size_40)}</TableCell>
+                            <TableCell className="text-xs text-center bg-primary/5">{sizeText(group.artNo, 41, group.size_41)}</TableCell>
+                            <TableCell className="text-xs text-center">{sizeText(group.artNo, 42, group.size_42)}</TableCell>
+                            <TableCell className="text-xs text-center bg-primary/5">{sizeText(group.artNo, 43, group.size_43)}</TableCell>
+                            <TableCell className="text-xs text-center">{sizeText(group.artNo, 44, group.size_44)}</TableCell>
+                            <TableCell className="text-xs text-center bg-primary/5">{sizeText(group.artNo, 45, group.size_45)}</TableCell>
                             <TableCell className="text-xs text-center font-semibold">{group.totalPairs}</TableCell>
                             <TableCell className="text-xs text-right">{group.unitPrice?.toFixed(2) || "0.00"}</TableCell>
                             <TableCell className="text-xs text-right font-semibold">{group.lineTotal?.toFixed(2) || "0.00"}</TableCell>
@@ -1752,13 +1753,13 @@ export default function Orders() {
                     <TableRow key={index}>
                       <TableCell className="font-medium">{item.artNo}</TableCell>
                       <TableCell>{item.color}</TableCell>
-                      <TableCell className="text-center">{item.sizes[39] || "-"}</TableCell>
-                      <TableCell className="text-center">{item.sizes[40] || "-"}</TableCell>
-                      <TableCell className="text-center">{item.sizes[41] || "-"}</TableCell>
-                      <TableCell className="text-center">{item.sizes[42] || "-"}</TableCell>
-                      <TableCell className="text-center">{item.sizes[43] || "-"}</TableCell>
-                      <TableCell className="text-center">{item.sizes[44] || "-"}</TableCell>
-                      <TableCell className="text-center">{item.sizes[45] || "-"}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 39, item.sizes[39])}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 40, item.sizes[40])}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 41, item.sizes[41])}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 42, item.sizes[42])}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 43, item.sizes[43])}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 44, item.sizes[44])}</TableCell>
+                      <TableCell className="text-center">{sizeText(item.artNo, 45, item.sizes[45])}</TableCell>
                       <TableCell className="text-center font-bold">{item.totalPairs}</TableCell>
                       {showPriceTotal && (
                         <>

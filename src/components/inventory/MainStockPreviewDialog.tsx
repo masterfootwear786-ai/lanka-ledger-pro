@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { stockSizeText } from "@/lib/sizeScale";
+import { SizeQty } from "@/components/inventory/SizeQty";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -131,13 +133,13 @@ export function MainStockPreviewDialog({
                   <td class="left" style="font-family: monospace; font-weight: bold;">${item.code}</td>
                   <td class="left">${item.color}</td>
                   <td class="left">${item.name}</td>
-                  <td class="${item.size_39 < 0 ? 'negative' : item.size_39 > 0 && item.size_39 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_39}</td>
-                  <td class="${item.size_40 < 0 ? 'negative' : item.size_40 > 0 && item.size_40 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_40}</td>
-                  <td class="${item.size_41 < 0 ? 'negative' : item.size_41 > 0 && item.size_41 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_41}</td>
-                  <td class="${item.size_42 < 0 ? 'negative' : item.size_42 > 0 && item.size_42 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_42}</td>
-                  <td class="${item.size_43 < 0 ? 'negative' : item.size_43 > 0 && item.size_43 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_43}</td>
-                  <td class="${item.size_44 < 0 ? 'negative' : item.size_44 > 0 && item.size_44 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_44}</td>
-                  <td class="${item.size_45 < 0 ? 'negative' : item.size_45 > 0 && item.size_45 < item.low_stock_threshold ? 'low-stock' : ''}">${item.size_45}</td>
+                  <td class="${item.size_39 < 0 ? 'negative' : item.size_39 > 0 && item.size_39 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 39, item.size_39)}</td>
+                  <td class="${item.size_40 < 0 ? 'negative' : item.size_40 > 0 && item.size_40 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 40, item.size_40)}</td>
+                  <td class="${item.size_41 < 0 ? 'negative' : item.size_41 > 0 && item.size_41 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 41, item.size_41)}</td>
+                  <td class="${item.size_42 < 0 ? 'negative' : item.size_42 > 0 && item.size_42 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 42, item.size_42)}</td>
+                  <td class="${item.size_43 < 0 ? 'negative' : item.size_43 > 0 && item.size_43 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 43, item.size_43)}</td>
+                  <td class="${item.size_44 < 0 ? 'negative' : item.size_44 > 0 && item.size_44 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 44, item.size_44)}</td>
+                  <td class="${item.size_45 < 0 ? 'negative' : item.size_45 > 0 && item.size_45 < item.low_stock_threshold ? 'low-stock' : ''}">${stockSizeText(item.code, 45, item.size_45)}</td>
                   <td class="${item.totalStock < 0 ? 'negative' : ''}" style="font-weight: bold;">${item.totalStock}</td>
                   <td class="right ${item.stockValue < 0 ? 'negative' : ''}">${item.stockValue.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
                 </tr>
@@ -182,13 +184,13 @@ export function MainStockPreviewDialog({
         item.code,
         item.color,
         item.name,
-        item.size_39.toString(),
-        item.size_40.toString(),
-        item.size_41.toString(),
-        item.size_42.toString(),
-        item.size_43.toString(),
-        item.size_44.toString(),
-        item.size_45.toString(),
+        stockSizeText(item.code, 39, item.size_39),
+        stockSizeText(item.code, 40, item.size_40),
+        stockSizeText(item.code, 41, item.size_41),
+        stockSizeText(item.code, 42, item.size_42),
+        stockSizeText(item.code, 43, item.size_43),
+        stockSizeText(item.code, 44, item.size_44),
+        stockSizeText(item.code, 45, item.size_45),
         item.totalStock.toString(),
         item.stockValue.toLocaleString(undefined, { minimumFractionDigits: 2 })
       ]),
@@ -303,7 +305,7 @@ export function MainStockPreviewDialog({
                           key={size} 
                           className={`text-center ${isNegative ? 'text-destructive font-bold' : ''}`}
                         >
-                          {qty}
+                          <SizeQty code={item.code} column={size} qty={qty} />
                         </TableCell>
                       );
                     })}

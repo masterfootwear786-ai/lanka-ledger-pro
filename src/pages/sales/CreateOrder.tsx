@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { itemScale, sizeLabel } from "@/lib/sizeScale";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -406,6 +407,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_39 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "39") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "39") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_39', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"
@@ -415,6 +418,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_40 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "40") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "40") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_40', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"
@@ -424,6 +429,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_41 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "41") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "41") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_41', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"
@@ -433,6 +440,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_42 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "42") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "42") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_42', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"
@@ -442,6 +451,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_43 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "43") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "43") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_43', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"
@@ -451,6 +462,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_44 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "44") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "44") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_44', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"
@@ -460,6 +473,8 @@ export default function CreateOrder() {
                         <Input
                           type="number"
                           value={line.size_45 || ''}
+                          disabled={sizeLabel(itemScale(line.art_no, null), "45") === null}
+                          placeholder={sizeLabel(itemScale(line.art_no, null), "45") ?? "–"}
                           onChange={(e) => updateLine(line.id, 'size_45', e.target.value)}
                           min="0"
                           className="h-9 w-14 text-center"

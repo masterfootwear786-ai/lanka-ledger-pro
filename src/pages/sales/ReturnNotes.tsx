@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { artNoOf, sizeText } from "@/lib/sizeScale";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -135,7 +136,7 @@ export default function ReturnNotes() {
     try {
       const { data: lines } = await supabase
         .from("return_note_lines")
-        .select(`*, item:items(code, color, name)`)
+        .select(`*, item:items(code, color, name, size_scale)`)
         .eq("return_note_id", note.id)
         .order("line_no");
       setNoteLines(lines || []);
@@ -150,7 +151,7 @@ export default function ReturnNotes() {
     try {
       const { data: lines } = await supabase
         .from("return_note_lines")
-        .select(`*, item:items(code, color, name)`)
+        .select(`*, item:items(code, color, name, size_scale)`)
         .eq("return_note_id", note.id)
         .order("line_no");
       setNoteLines(lines || []);
@@ -298,13 +299,13 @@ export default function ReturnNotes() {
                 <tr>
                   <td class="text-left">${line.item?.code || line.description || ''}</td>
                   <td class="text-left">${line.item?.color || ''}</td>
-                  <td>${line.size_39 || '-'}</td>
-                  <td>${line.size_40 || '-'}</td>
-                  <td>${line.size_41 || '-'}</td>
-                  <td>${line.size_42 || '-'}</td>
-                  <td>${line.size_43 || '-'}</td>
-                  <td>${line.size_44 || '-'}</td>
-                  <td>${line.size_45 || '-'}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 39, line.size_39, line.item?.size_scale)}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 40, line.size_40, line.item?.size_scale)}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 41, line.size_41, line.item?.size_scale)}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 42, line.size_42, line.item?.size_scale)}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 43, line.size_43, line.item?.size_scale)}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 44, line.size_44, line.item?.size_scale)}</td>
+                  <td>${sizeText(artNoOf(line.item?.code || line.description), 45, line.size_45, line.item?.size_scale)}</td>
                   <td>${line.quantity || 0}</td>
                   <td class="text-right">${formatCurrency(line.unit_price || 0)}</td>
                   <td class="text-right">${formatCurrency(line.line_total || 0)}</td>
@@ -428,13 +429,13 @@ export default function ReturnNotes() {
     const tableData = groupedLines.map((line: any) => [
       line.item?.code || line.description || "",
       line.item?.color || "",
-      line.size_39 || "-",
-      line.size_40 || "-",
-      line.size_41 || "-",
-      line.size_42 || "-",
-      line.size_43 || "-",
-      line.size_44 || "-",
-      line.size_45 || "-",
+      sizeText(artNoOf(line.item?.code || line.description), 39, line.size_39, line.item?.size_scale),
+      sizeText(artNoOf(line.item?.code || line.description), 40, line.size_40, line.item?.size_scale),
+      sizeText(artNoOf(line.item?.code || line.description), 41, line.size_41, line.item?.size_scale),
+      sizeText(artNoOf(line.item?.code || line.description), 42, line.size_42, line.item?.size_scale),
+      sizeText(artNoOf(line.item?.code || line.description), 43, line.size_43, line.item?.size_scale),
+      sizeText(artNoOf(line.item?.code || line.description), 44, line.size_44, line.item?.size_scale),
+      sizeText(artNoOf(line.item?.code || line.description), 45, line.size_45, line.item?.size_scale),
       line.quantity || 0,
       formatCurrency(line.unit_price || 0),
       formatCurrency(line.line_total || 0),
@@ -646,13 +647,13 @@ export default function ReturnNotes() {
                     <TableRow key={line.id}>
                       <TableCell>{line.item?.code || line.description}</TableCell>
                       <TableCell>{line.item?.color || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_39 || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_40 || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_41 || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_42 || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_43 || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_44 || '-'}</TableCell>
-                      <TableCell className="text-center">{line.size_45 || '-'}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 39, line.size_39, line.item?.size_scale)}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 40, line.size_40, line.item?.size_scale)}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 41, line.size_41, line.item?.size_scale)}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 42, line.size_42, line.item?.size_scale)}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 43, line.size_43, line.item?.size_scale)}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 44, line.size_44, line.item?.size_scale)}</TableCell>
+                      <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 45, line.size_45, line.item?.size_scale)}</TableCell>
                       <TableCell className="text-center">{line.quantity}</TableCell>
                       <TableCell className="text-right">{formatCurrency(line.unit_price)}</TableCell>
                       <TableCell className="text-right">{formatCurrency(line.line_total)}</TableCell>

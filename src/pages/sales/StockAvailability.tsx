@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { SizeQty } from "@/components/inventory/SizeQty";
 import { Boxes, Eye, PackageCheck, RefreshCw, Search, Shapes, Warehouse } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
@@ -241,7 +242,7 @@ export default function StockAvailability() {
                                 quantity === 0 && 'text-muted-foreground/60',
                                 quantity < 0 && 'bg-destructive/10 font-semibold text-destructive',
                               )}>
-                                {quantity}
+                                <SizeQty code={row.artNo} column={size} qty={quantity} />
                               </span>
                             </TableCell>
                           );

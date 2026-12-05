@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeQty } from "@/components/inventory/SizeQty";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -350,7 +351,7 @@ export default function StockByType({ stockType, title }: StockByTypeProps) {
                               className={`text-center ${isNegative ? 'text-red-600 font-bold' : isLow ? 'text-orange-600' : ''}`}
                             >
                               {stockType === 'main' ? (
-                                qty
+                                <SizeQty code={item.code} column={size} qty={qty} />
                               ) : (
                                 <Input
                                   type="number"

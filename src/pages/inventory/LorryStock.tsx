@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeQty } from "@/components/inventory/SizeQty";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -407,7 +408,7 @@ export default function LorryStock() {
                               key={size} 
                               className={`text-center ${isNegative ? 'text-red-600 font-bold' : isLow ? 'text-orange-600' : ''}`}
                             >
-                              {qty}
+                              <SizeQty code={item.code} column={size} qty={qty} />
                             </TableCell>
                           );
                         })}

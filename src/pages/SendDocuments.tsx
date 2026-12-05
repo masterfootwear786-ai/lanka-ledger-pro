@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { artNoOf, sizeText } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -404,13 +405,13 @@ export default function SendDocuments() {
             const itemData = lineItems.map((line: any) => [
               line.items?.code || line.description || "-",
               line.items?.color || "-",
-              line.size_39 || 0,
-              line.size_40 || 0,
-              line.size_41 || 0,
-              line.size_42 || 0,
-              line.size_43 || 0,
-              line.size_44 || 0,
-              line.size_45 || 0,
+              sizeText(artNoOf(line.items?.code || line.description), 39, line.size_39, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 40, line.size_40, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 41, line.size_41, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 42, line.size_42, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 43, line.size_43, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 44, line.size_44, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 45, line.size_45, line.items?.size_scale),
               line.quantity || 0,
               `Rs. ${(line.line_total || 0).toLocaleString()}`,
             ]);
@@ -643,13 +644,13 @@ export default function SendDocuments() {
             const itemData = lineItems.map((line: any) => [
               line.items?.code || line.description || "-",
               line.items?.color || "-",
-              line.size_39 || 0,
-              line.size_40 || 0,
-              line.size_41 || 0,
-              line.size_42 || 0,
-              line.size_43 || 0,
-              line.size_44 || 0,
-              line.size_45 || 0,
+              sizeText(artNoOf(line.items?.code || line.description), 39, line.size_39, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 40, line.size_40, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 41, line.size_41, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 42, line.size_42, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 43, line.size_43, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 44, line.size_44, line.items?.size_scale),
+              sizeText(artNoOf(line.items?.code || line.description), 45, line.size_45, line.items?.size_scale),
               line.quantity || 0,
               `Rs. ${(line.line_total || 0).toLocaleString()}`,
             ]);

@@ -1,4 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { SizeQty } from "@/components/inventory/SizeQty";
+import { stockSizeText } from "@/lib/sizeScale";
 import { Button } from "@/components/ui/button";
 import { Printer, Download, Truck } from "lucide-react";
 import { format } from "date-fns";
@@ -104,13 +106,13 @@ export function LorryStockPreviewDialog({
       item.code,
       item.color,
       item.name,
-      item.size_39,
-      item.size_40,
-      item.size_41,
-      item.size_42,
-      item.size_43,
-      item.size_44,
-      item.size_45,
+      stockSizeText(item.code, 39, item.size_39),
+      stockSizeText(item.code, 40, item.size_40),
+      stockSizeText(item.code, 41, item.size_41),
+      stockSizeText(item.code, 42, item.size_42),
+      stockSizeText(item.code, 43, item.size_43),
+      stockSizeText(item.code, 44, item.size_44),
+      stockSizeText(item.code, 45, item.size_45),
       item.totalStock,
       item.stockValue.toLocaleString(undefined, { minimumFractionDigits: 2 })
     ]);
@@ -214,13 +216,13 @@ export function LorryStockPreviewDialog({
                   <td className="border p-2 font-mono font-semibold">{item.code}</td>
                   <td className="border p-2">{item.color}</td>
                   <td className="border p-2">{item.name}</td>
-                  <td className={`border p-2 text-center ${item.size_39 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_39}</td>
-                  <td className={`border p-2 text-center ${item.size_40 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_40}</td>
-                  <td className={`border p-2 text-center ${item.size_41 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_41}</td>
-                  <td className={`border p-2 text-center ${item.size_42 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_42}</td>
-                  <td className={`border p-2 text-center ${item.size_43 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_43}</td>
-                  <td className={`border p-2 text-center ${item.size_44 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_44}</td>
-                  <td className={`border p-2 text-center ${item.size_45 < 0 ? 'text-red-600 font-bold' : ''}`}>{item.size_45}</td>
+                  <td className={`border p-2 text-center ${item.size_39 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="39" qty={item.size_39} /></td>
+                  <td className={`border p-2 text-center ${item.size_40 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="40" qty={item.size_40} /></td>
+                  <td className={`border p-2 text-center ${item.size_41 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="41" qty={item.size_41} /></td>
+                  <td className={`border p-2 text-center ${item.size_42 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="42" qty={item.size_42} /></td>
+                  <td className={`border p-2 text-center ${item.size_43 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="43" qty={item.size_43} /></td>
+                  <td className={`border p-2 text-center ${item.size_44 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="44" qty={item.size_44} /></td>
+                  <td className={`border p-2 text-center ${item.size_45 < 0 ? 'text-red-600 font-bold' : ''}`}><SizeQty code={item.code} column="45" qty={item.size_45} /></td>
                   <td className={`border p-2 text-center font-bold ${item.totalStock < 0 ? 'text-red-600' : ''}`}>{item.totalStock}</td>
                   <td className={`border p-2 text-right ${item.stockValue < 0 ? 'text-red-600' : ''}`}>
                     {item.stockValue.toLocaleString(undefined, { minimumFractionDigits: 2 })}

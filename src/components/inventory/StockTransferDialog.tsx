@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { itemScale, sizeLabel } from "@/lib/sizeScale";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,7 +50,7 @@ export function StockTransferDialog({ open, onOpenChange, onSuccess }: StockTran
   const fetchItems = async () => {
     const { data, error } = await supabase
       .from("items")
-      .select("id, code, color, name")
+      .select("id, code, color, name, size_scale")
       .eq("track_inventory", true)
       .eq("active", true)
       .order("code");
@@ -229,7 +230,7 @@ export function StockTransferDialog({ open, onOpenChange, onSuccess }: StockTran
                   
                   return (
                     <div key={size} className="space-y-2">
-                      <Label>Size {size}</Label>
+                      <Label>Size {sizeLabel(itemScale(selectedItem?.code, selectedItem?.size_scale), size) ?? `${size} (not used)`}</Label>
                       <div className="text-xs text-green-600 font-medium">
                         Warehouse: {availableQty}
                       </div>

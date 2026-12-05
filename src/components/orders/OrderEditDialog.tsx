@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { itemScale, sizeLabel } from "@/lib/sizeScale";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -485,6 +486,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["39"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "39") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "39") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_39", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />
@@ -494,6 +497,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["40"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "40") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "40") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_40", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />
@@ -503,6 +508,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["41"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "41") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "41") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_41", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />
@@ -512,6 +519,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["42"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "42") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "42") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_42", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />
@@ -521,6 +530,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["43"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "43") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "43") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_43", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />
@@ -530,6 +541,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["44"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "44") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "44") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_44", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />
@@ -539,6 +552,8 @@ export function OrderEditDialog({ open, onOpenChange, order, onSuccess }: OrderE
                                 type="number"
                                 step="1"
                                 value={group.sizes["45"]}
+                                disabled={sizeLabel(itemScale(group.artNo, null), "45") === null}
+                                placeholder={sizeLabel(itemScale(group.artNo, null), "45") ?? "–"}
                                 onChange={(e) => handleUpdateGroupedLine(index, "size_45", e.target.value)}
                                 className="h-7 text-center text-xs"
                               />

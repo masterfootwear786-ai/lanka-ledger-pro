@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeColumn, artNoOf, itemScale, sizeLabel } from "@/lib/sizeScale";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,10 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
   const [loading, setLoading] = useState(false);
   const [customers, setCustomers] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
+  const lineScaleOf = (line: LineItem) => {
+    const item = items.find((i) => i.id === line.item_id);
+    return itemScale(item?.code ?? artNoOf(line.description), item?.size_scale);
+  };
   const [formData, setFormData] = useState({
     return_note_no: "",
     return_date: new Date().toISOString().split("T")[0],
@@ -98,7 +103,7 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
   const fetchItems = async () => {
     const { data } = await supabase
       .from("items")
-      .select("id, code, name, color, sale_price")
+      .select("id, code, name, color, sale_price, size_scale")
       .is("deleted_at", null)
       .order("code");
     setItems(data || []);
@@ -405,6 +410,8 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
                             type="number"
                             min="0"
                             value={(line as any)[size] || ""}
+                            disabled={sizeLabel(lineScaleOf(line), size.slice(5) as SizeColumn) === null}
+                            placeholder={sizeLabel(lineScaleOf(line), size.slice(5) as SizeColumn) ?? "–"}
                             onChange={(e) => handleSizeChange(index, size, parseInt(e.target.value) || 0)}
                             className="w-14 text-center p-1"
                           />

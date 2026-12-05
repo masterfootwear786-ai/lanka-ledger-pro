@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeHint } from "@/components/inventory/SizeQty";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -430,6 +431,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="39" />
                               {item.size_39 > 0 && item.size_39 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-center ${item.size_40 < 0 ? 'text-red-600 font-bold' : item.size_40 < item.low_stock_threshold ? 'text-orange-600 font-bold' : ''}`}>
@@ -442,6 +444,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="40" />
                               {item.size_40 > 0 && item.size_40 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-center ${item.size_41 < 0 ? 'text-red-600 font-bold' : item.size_41 < item.low_stock_threshold ? 'text-orange-600 font-bold' : ''}`}>
@@ -454,6 +457,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="41" />
                               {item.size_41 > 0 && item.size_41 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-center ${item.size_42 < 0 ? 'text-red-600 font-bold' : item.size_42 < item.low_stock_threshold ? 'text-orange-600 font-bold' : ''}`}>
@@ -466,6 +470,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="42" />
                               {item.size_42 > 0 && item.size_42 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-center ${item.size_43 < 0 ? 'text-red-600 font-bold' : item.size_43 < item.low_stock_threshold ? 'text-orange-600 font-bold' : ''}`}>
@@ -478,6 +483,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="43" />
                               {item.size_43 > 0 && item.size_43 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-center ${item.size_44 < 0 ? 'text-red-600 font-bold' : item.size_44 < item.low_stock_threshold ? 'text-orange-600 font-bold' : ''}`}>
@@ -490,6 +496,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="44" />
                               {item.size_44 > 0 && item.size_44 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-center ${item.size_45 < 0 ? 'text-red-600 font-bold' : item.size_45 < item.low_stock_threshold ? 'text-orange-600 font-bold' : ''}`}>
@@ -502,6 +509,7 @@ export default function UnifiedInventory() {
                                 }}
                                 className="w-20 h-8 text-center"
                               />
+                              <SizeHint code={item.code} column="45" />
                               {item.size_45 > 0 && item.size_45 < item.low_stock_threshold && ' ⚠️'}
                             </TableCell>
                             <TableCell className={`text-right font-semibold ${item.totalStock < 0 ? 'text-red-600' : item.hasLowStock ? 'text-destructive' : ''}`}>
