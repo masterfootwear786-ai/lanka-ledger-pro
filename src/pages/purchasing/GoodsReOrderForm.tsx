@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { sizeExport, sizeText } from "@/lib/sizeScale";
 import { Printer, Download, FileSpreadsheet, ClipboardList, Plus } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -204,13 +205,13 @@ export default function GoodsReOrderForm() {
                 <tr class="${item.totalPairs <= 10 ? 'low-stock' : ''}">
                   <td><strong>${item.artNo}</strong></td>
                   <td>${item.color}</td>
-                  <td class="size-col">${item.sizes[39] || '-'}</td>
-                  <td class="size-col">${item.sizes[40] || '-'}</td>
-                  <td class="size-col">${item.sizes[41] || '-'}</td>
-                  <td class="size-col">${item.sizes[42] || '-'}</td>
-                  <td class="size-col">${item.sizes[43] || '-'}</td>
-                  <td class="size-col">${item.sizes[44] || '-'}</td>
-                  <td class="size-col">${item.sizes[45] || '-'}</td>
+                  <td class="size-col">${sizeText(item.artNo, 39, item.sizes[39])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 40, item.sizes[40])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 41, item.sizes[41])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 42, item.sizes[42])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 43, item.sizes[43])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 44, item.sizes[44])}</td>
+                  <td class="size-col">${sizeText(item.artNo, 45, item.sizes[45])}</td>
                   <td class="size-col" style="font-weight: bold;">${item.totalPairs}</td>
                 </tr>
               `).join('')}
@@ -287,13 +288,13 @@ export default function GoodsReOrderForm() {
     const tableData = filteredItems.map(item => [
       item.artNo,
       item.color,
-      item.sizes[39] || "-",
-      item.sizes[40] || "-",
-      item.sizes[41] || "-",
-      item.sizes[42] || "-",
-      item.sizes[43] || "-",
-      item.sizes[44] || "-",
-      item.sizes[45] || "-",
+      sizeText(item.artNo, 39, item.sizes[39]),
+      sizeText(item.artNo, 40, item.sizes[40]),
+      sizeText(item.artNo, 41, item.sizes[41]),
+      sizeText(item.artNo, 42, item.sizes[42]),
+      sizeText(item.artNo, 43, item.sizes[43]),
+      sizeText(item.artNo, 44, item.sizes[44]),
+      sizeText(item.artNo, 45, item.sizes[45]),
       item.totalPairs,
     ]);
 
@@ -338,13 +339,13 @@ export default function GoodsReOrderForm() {
     const exportData = filteredItems.map(item => ({
       "Art No": item.artNo,
       "Color": item.color,
-      "Size 39": item.sizes[39] || 0,
-      "Size 40": item.sizes[40] || 0,
-      "Size 41": item.sizes[41] || 0,
-      "Size 42": item.sizes[42] || 0,
-      "Size 43": item.sizes[43] || 0,
-      "Size 44": item.sizes[44] || 0,
-      "Size 45": item.sizes[45] || 0,
+      "Size 39": sizeExport(item.artNo, 39, item.sizes[39]),
+      "Size 40": sizeExport(item.artNo, 40, item.sizes[40]),
+      "Size 41": sizeExport(item.artNo, 41, item.sizes[41]),
+      "Size 42": sizeExport(item.artNo, 42, item.sizes[42]),
+      "Size 43": sizeExport(item.artNo, 43, item.sizes[43]),
+      "Size 44": sizeExport(item.artNo, 44, item.sizes[44]),
+      "Size 45": sizeExport(item.artNo, 45, item.sizes[45]),
       "Total Pairs": item.totalPairs,
     }));
 
@@ -463,13 +464,13 @@ export default function GoodsReOrderForm() {
                   >
                     <TableCell className="font-semibold">{item.artNo}</TableCell>
                     <TableCell>{item.color}</TableCell>
-                    <TableCell className="text-center">{item.sizes[39] || "-"}</TableCell>
-                    <TableCell className="text-center">{item.sizes[40] || "-"}</TableCell>
-                    <TableCell className="text-center">{item.sizes[41] || "-"}</TableCell>
-                    <TableCell className="text-center">{item.sizes[42] || "-"}</TableCell>
-                    <TableCell className="text-center">{item.sizes[43] || "-"}</TableCell>
-                    <TableCell className="text-center">{item.sizes[44] || "-"}</TableCell>
-                    <TableCell className="text-center">{item.sizes[45] || "-"}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 39, item.sizes[39])}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 40, item.sizes[40])}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 41, item.sizes[41])}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 42, item.sizes[42])}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 43, item.sizes[43])}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 44, item.sizes[44])}</TableCell>
+                    <TableCell className="text-center">{sizeText(item.artNo, 45, item.sizes[45])}</TableCell>
                     <TableCell className={`text-center font-bold ${item.totalPairs <= 10 ? "text-destructive" : ""}`}>
                       {item.totalPairs}
                     </TableCell>

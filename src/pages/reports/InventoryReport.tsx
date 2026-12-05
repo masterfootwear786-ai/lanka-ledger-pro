@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SizeColumn, itemScale, sizeLabel } from "@/lib/sizeScale";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,8 @@ export default function InventoryReport() {
             name,
             color,
             sale_price,
-            low_stock_threshold
+            low_stock_threshold,
+            size_scale
           )
         `)
         .eq('company_id', profile.company_id)
@@ -66,7 +68,7 @@ export default function InventoryReport() {
         item_code: stock.items?.code || '',
         item_name: stock.items?.name || '',
         color: stock.items?.color || '',
-        size: stock.size,
+        size: sizeLabel(itemScale(stock.items?.code, (stock.items as any)?.size_scale), stock.size as SizeColumn) ?? stock.size,
         quantity: stock.quantity,
         sale_price: stock.items?.sale_price || 0,
         total_value: stock.quantity * (stock.items?.sale_price || 0),
