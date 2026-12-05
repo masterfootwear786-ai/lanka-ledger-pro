@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2, ArrowLeft, Truck, Warehouse } from "lucide-react";
-import { SIZE_COLUMNS, commonScale, normalizeScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, commonScale, itemScale, sizeLabel } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
@@ -790,13 +790,13 @@ export default function CreateInvoice() {
 
   const totals = calculateTotals();
 
+  const lineScaleOf = (l: any) =>
+    itemScale(l.art_no, items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
   const invoiceScale = commonScale(
     lineItems
       .filter((l) => l.art_no && l.color)
-      .map((l) => items.find((i) => i.code === l.art_no && i.color === l.color)?.size_scale)
+      .map((l) => lineScaleOf(l))
   );
-  const lineScaleOf = (l: any) =>
-    normalizeScale(items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
 
 
   return (

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
-import { SIZE_COLUMNS, commonScale, normalizeScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, commonScale, itemScale, sizeLabel } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -631,13 +631,13 @@ export function InvoiceDialog({ open, onOpenChange, onSuccess, invoice }: Invoic
 
   const totals = calculateTotals();
 
+  const lineScaleOf = (l: any) =>
+    itemScale(l.art_no, items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
   const invoiceScale = commonScale(
     lineItems
       .filter((l: any) => l.art_no && l.color)
-      .map((l: any) => items.find((i) => i.code === l.art_no && i.color === l.color)?.size_scale)
+      .map((l: any) => lineScaleOf(l))
   );
-  const lineScaleOf = (l: any) =>
-    normalizeScale(items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
 
 
   return (

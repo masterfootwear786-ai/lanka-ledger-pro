@@ -1,22 +1,22 @@
 /** Size ranges an item can use. Each relabels the stored size_39..size_45 columns in order. */
-export type SizeScale = '39-45' | '6-10' | '36-41' | '1-6' | '6-12';
+export type SizeScale = '39-45' | '6-10' | '36-40' | '1-5' | '35-39';
 export const SIZE_COLUMNS = ['39', '40', '41', '42', '43', '44', '45'] as const;
 export type SizeColumn = typeof SIZE_COLUMNS[number];
 
 export const SIZE_SCALES: { value: SizeScale; label: string; group: string }[] = [
   { value: '39-45', label: '39 – 45', group: 'Standard' },
   { value: '6-10', label: '6 – 10', group: 'Gents' },
-  { value: '36-41', label: '36 – 41', group: 'Ladies' },
-  { value: '1-6', label: '1 – 6', group: 'Kids' },
-  { value: '6-12', label: '6 – 12', group: 'Boys' },
+  { value: '36-40', label: '36 – 40', group: 'Ladies' },
+  { value: '35-39', label: '35 – 39', group: 'Boys' },
+  { value: '1-5', label: '1 – 5', group: 'Kids' },
 ];
 
 const SCALE_LABELS: Record<SizeScale, string[]> = {
   '39-45': ['39', '40', '41', '42', '43', '44', '45'],
   '6-10': ['6', '7', '8', '9', '10'],
-  '36-41': ['36', '37', '38', '39', '40', '41'],
-  '1-6': ['1', '2', '3', '4', '5', '6'],
-  '6-12': ['6', '7', '8', '9', '10', '11', '12'],
+  '36-40': ['36', '37', '38', '39', '40'],
+  '35-39': ['35', '36', '37', '38', '39'],
+  '1-5': ['1', '2', '3', '4', '5'],
 };
 
 export function normalizeScale(value: unknown): SizeScale {
@@ -42,7 +42,25 @@ export function commonScale(scales: unknown[]): SizeScale {
   return list.length > 0 && list.every((s) => s === list[0]) ? list[0] : '39-45';
 }
 
-/** Order bills list size groups in: Gents first, then Ladies, Kids, Boys, Standard. */
+/** Order bills list size groups in: Gents first, then Ladies, Boys, Kids, Standard. */
 export function scaleOrder(scale: SizeScale): number {
-  return ['6-10', '36-41', '1-6', '6-12', '39-45'].indexOf(scale);
+  return ['6-10', '36-40', '35-39', '1-5', '39-45'].indexOf(scale);
+}
+
+/** Art No prefixes that fix an item's size range. */
+const ART_NO_SCALES: [string, SizeScale][] = [
+  ['AJ106', '6-10'],
+  ['AJ105', '36-40'],
+  ['AJ104', '35-39'],
+  ['AJ103', '1-5'],
+];
+
+export function scaleFromArtNo(artNo: unknown): SizeScale | null {
+  const code = String(artNo ?? '').replace(/[\s-]/g, '').toUpperCase();
+  return ART_NO_SCALES.find(([p]) => code.startsWith(p))?.[1] ?? null;
+}
+
+/** Range used for an item: its Art No prefix wins, otherwise the range saved on the item. */
+export function itemScale(artNo: unknown, stored: unknown): SizeScale {
+  return scaleFromArtNo(artNo) ?? normalizeScale(stored);
 }

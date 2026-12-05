@@ -1,28 +1,23 @@
 import { describe, expect, test } from 'bun:test';
-import { sizeLabel, activeColumns, commonScale, scaleOrder } from './sizeScale.ts';
+import { sizeLabel, activeColumns, commonScale, scaleOrder, itemScale } from './sizeScale.ts';
+const labels = (s) => activeColumns(s).map((c) => sizeLabel(s, c));
 
 describe('size scale', () => {
-  test('gents 6-10 maps 39..43 to 6..10', () => {
-    expect(activeColumns('6-10').map((c) => sizeLabel('6-10', c))).toEqual(['6','7','8','9','10']);
-  });
-  test('ladies 36-41', () => {
-    expect(activeColumns('36-41').map((c) => sizeLabel('36-41', c))).toEqual(['36','37','38','39','40','41']);
-  });
-  test('kids 1-6', () => {
-    expect(activeColumns('1-6').map((c) => sizeLabel('1-6', c))).toEqual(['1','2','3','4','5','6']);
-  });
-  test('boys 6-12 uses all seven columns', () => {
-    expect(activeColumns('6-12').map((c) => sizeLabel('6-12', c))).toEqual(['6','7','8','9','10','11','12']);
-  });
-  test('39-45 keeps all seven sizes', () => {
-    expect(sizeLabel('39-45', '45')).toBe('45');
+  test('gents 6-10', () => expect(labels('6-10')).toEqual(['6','7','8','9','10']));
+  test('ladies 36-40', () => expect(labels('36-40')).toEqual(['36','37','38','39','40']));
+  test('boys 35-39', () => expect(labels('35-39')).toEqual(['35','36','37','38','39']));
+  test('kids 1-5', () => expect(labels('1-5')).toEqual(['1','2','3','4','5']));
+  test('39-45 keeps all seven sizes', () => expect(labels('39-45').length).toBe(7));
+  test('art no prefix decides the range', () => {
+    expect(itemScale('AJ 106-01', '39-45')).toBe('6-10');
+    expect(itemScale('AJ105', '39-45')).toBe('36-40');
+    expect(itemScale('aj104x', '39-45')).toBe('35-39');
+    expect(itemScale('AJ 103', '39-45')).toBe('1-5');
+    expect(itemScale('MA 110', '6-10')).toBe('6-10');
   });
   test('common scale only when every item matches', () => {
-    expect(commonScale(['36-41', '36-41'])).toBe('36-41');
-    expect(commonScale(['6-10', '36-41'])).toBe('39-45');
-    expect(commonScale([])).toBe('39-45');
+    expect(commonScale(['36-40', '36-40'])).toBe('36-40');
+    expect(commonScale(['6-10', '36-40'])).toBe('39-45');
   });
-  test('bill shows gents before ladies', () => {
-    expect(scaleOrder('6-10')).toBeLessThan(scaleOrder('36-41'));
-  });
+  test('bill shows gents before ladies', () => expect(scaleOrder('6-10')).toBeLessThan(scaleOrder('36-40')));
 });

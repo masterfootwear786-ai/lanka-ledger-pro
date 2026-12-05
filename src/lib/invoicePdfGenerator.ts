@@ -1,4 +1,4 @@
-import { SIZE_COLUMNS, SizeScale, commonScale, normalizeScale, scaleGroupName, scaleOrder, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, SizeScale, commonScale, itemScale, scaleGroupName, scaleOrder, sizeLabel } from "@/lib/sizeScale";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -72,7 +72,7 @@ export function groupInvoiceLines(lines: InvoiceLine[]): GroupedLine[] {
         unitPrice: line.unit_price || 0,
         lineTotal: 0,
         totalPairs: 0,
-        scale: normalizeScale(line.items?.size_scale),
+        scale: itemScale(artNo, line.items?.size_scale),
       };
     }
 
@@ -134,7 +134,7 @@ export function generateInvoicePrintContent(
 ): string {
   const groupedLines = groupInvoiceLines(lines);
   const grandTotals = calculateGrandTotals(groupedLines);
-  const scale = commonScale(lines.map((l) => l.items?.size_scale));
+  const scale = commonScale(groupedLines.map((g) => g.scale));
   const mixed = new Set(groupedLines.map((g) => g.scale)).size > 1;
   const labels = SIZE_COLUMNS.map((c) => (mixed ? "" : sizeLabel(scale, c) ?? "-"));
 
@@ -358,7 +358,7 @@ export async function generateInvoicePDF(
 ): Promise<jsPDF> {
   const groupedLines = groupInvoiceLines(lines);
   const grandTotals = calculateGrandTotals(groupedLines);
-  const scale = commonScale(lines.map((l) => l.items?.size_scale));
+  const scale = commonScale(groupedLines.map((g) => g.scale));
   const mixed = new Set(groupedLines.map((g) => g.scale)).size > 1;
   const labels = SIZE_COLUMNS.map((c) => (mixed ? "" : sizeLabel(scale, c) ?? "-"));
 

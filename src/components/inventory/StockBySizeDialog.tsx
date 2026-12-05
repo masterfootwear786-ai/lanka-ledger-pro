@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { SIZE_SCALES, SizeScale, activeColumns, normalizeScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_SCALES, SizeScale, activeColumns, itemScale, sizeLabel } from "@/lib/sizeScale";
 
 interface StockBySizeDialogProps {
   open: boolean;
@@ -51,7 +51,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
           ...resetSizes,
           item_id: preSelectedItem.id,
         });
-        setSizeScale(normalizeScale(preSelectedItem.size_scale));
+        setSizeScale(itemScale(preSelectedItem.code, preSelectedItem.size_scale));
         fetchCurrentStock(preSelectedItem.id);
       } else {
         setFormData({
@@ -206,7 +206,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
               onValueChange={(value) => {
                 setFormData({ ...formData, item_id: value });
                 const picked = items.find((i) => i.id === value);
-                setSizeScale(normalizeScale(picked?.size_scale));
+                setSizeScale(itemScale(picked?.code, picked?.size_scale));
                 fetchCurrentStock(value);
               }}
             >
