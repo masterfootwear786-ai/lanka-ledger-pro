@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { SizeScale, activeColumns, normalizeScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_SCALES, SizeScale, activeColumns, normalizeScale, sizeLabel } from "@/lib/sizeScale";
 
 interface StockBySizeDialogProps {
   open: boolean;
@@ -230,8 +230,8 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
 
           <div className="space-y-2">
             <Label>Size range</Label>
-            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Size range">
-              {(["39-45", "6-10"] as const).map((scale) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Size range">
+              {SIZE_SCALES.map(({ value: scale, label, group }) => (
                 <Button
                   key={scale}
                   type="button"
@@ -240,7 +240,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
                   variant={sizeScale === scale ? "default" : "outline"}
                   onClick={() => setSizeScale(scale)}
                 >
-                  {scale === "39-45" ? "39 – 45" : "6 – 10"}
+                  {group} {label}
                 </Button>
               ))}
             </div>

@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2, ArrowLeft, Truck, Warehouse } from "lucide-react";
-import { SIZE_COLUMNS, commonScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, commonScale, normalizeScale, sizeLabel } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
@@ -795,6 +795,9 @@ export default function CreateInvoice() {
       .filter((l) => l.art_no && l.color)
       .map((l) => items.find((i) => i.code === l.art_no && i.color === l.color)?.size_scale)
   );
+  const lineScaleOf = (l: any) =>
+    normalizeScale(items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
+
 
   return (
     <div className="container mx-auto py-6 space-y-6">
@@ -1199,7 +1202,8 @@ export default function CreateInvoice() {
                       value={line.size_39 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_39", parseInt(e.target.value) || 0)}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "39") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "39") ?? "–"}
                     />
                     <Input
                       type="number"
@@ -1207,7 +1211,8 @@ export default function CreateInvoice() {
                       value={line.size_40 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_40", parseInt(e.target.value) || 0)}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "40") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "40") ?? "–"}
                     />
                     <Input
                       type="number"
@@ -1215,7 +1220,8 @@ export default function CreateInvoice() {
                       value={line.size_41 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_41", parseInt(e.target.value) || 0)}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "41") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "41") ?? "–"}
                     />
                     <Input
                       type="number"
@@ -1223,7 +1229,8 @@ export default function CreateInvoice() {
                       value={line.size_42 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_42", parseInt(e.target.value) || 0)}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "42") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "42") ?? "–"}
                     />
                     <Input
                       type="number"
@@ -1231,25 +1238,26 @@ export default function CreateInvoice() {
                       value={line.size_43 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_43", parseInt(e.target.value) || 0)}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "43") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "43") ?? "–"}
                     />
                     <Input
                       type="number"
                       min="0"
                       value={line.size_44 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_44", parseInt(e.target.value) || 0)}
-                      disabled={invoiceScale === "6-10"}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "44") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "44") ?? "–"}
                     />
                     <Input
                       type="number"
                       min="0"
                       value={line.size_45 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_45", parseInt(e.target.value) || 0)}
-                      disabled={invoiceScale === "6-10"}
                       className="h-8 text-xs text-center"
-                      placeholder="0"
+                      disabled={sizeLabel(lineScaleOf(line), "45") === null}
+                      placeholder={sizeLabel(lineScaleOf(line), "45") ?? "–"}
                     />
                     <div className="text-center font-semibold text-sm">
                       {line.total_pairs}

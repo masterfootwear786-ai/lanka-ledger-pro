@@ -1,4 +1,4 @@
-import { SIZE_COLUMNS, commonScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, SizeScale, commonScale, normalizeScale, scaleGroupName, scaleOrder, sizeLabel } from "@/lib/sizeScale";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -53,6 +53,7 @@ interface GroupedLine {
   unitPrice: number;
   lineTotal: number;
   totalPairs: number;
+  scale: SizeScale;
 }
 
 export function groupInvoiceLines(lines: InvoiceLine[]): GroupedLine[] {
@@ -71,6 +72,7 @@ export function groupInvoiceLines(lines: InvoiceLine[]): GroupedLine[] {
         unitPrice: line.unit_price || 0,
         lineTotal: 0,
         totalPairs: 0,
+        scale: normalizeScale(line.items?.size_scale),
       };
     }
 
@@ -89,7 +91,7 @@ export function groupInvoiceLines(lines: InvoiceLine[]): GroupedLine[] {
     return acc;
   }, {});
 
-  return Object.values(grouped);
+  return Object.values(grouped).sort((a, b) => scaleOrder(a.scale) - scaleOrder(b.scale));
 }
 
 export function calculateGrandTotals(groupedLines: GroupedLine[]) {
@@ -133,7 +135,8 @@ export function generateInvoicePrintContent(
   const groupedLines = groupInvoiceLines(lines);
   const grandTotals = calculateGrandTotals(groupedLines);
   const scale = commonScale(lines.map((l) => l.items?.size_scale));
-  const labels = SIZE_COLUMNS.map((c) => sizeLabel(scale, c) ?? "-");
+  const mixed = new Set(groupedLines.map((g) => g.scale)).size > 1;
+  const labels = SIZE_COLUMNS.map((c) => (mixed ? "" : sizeLabel(scale, c) ?? "-"));
 
   return `
     <!DOCTYPE html>
@@ -236,7 +239,13 @@ export function generateInvoicePrintContent(
             <tbody>
               ${groupedLines
                 .map(
-                  (line) => `
+                  (line, idx) => `
+                ${mixed && (idx === 0 || groupedLines[idx - 1].scale !== line.scale) ? `
+                <tr style="background:#f0f0f0;font-weight:bold;font-size:10px;">
+                  <td colspan="2">${scaleGroupName(line.scale)}</td>
+                  ${SIZE_COLUMNS.map((c) => `<td class="size-col">${sizeLabel(line.scale, c) ?? "-"}</td>`).join("")}
+                  <td colspan="3"></td>
+                </tr>` : ""}
                 <tr>
                   <td>${line.artNo}</td>
                   <td class="size-col">${line.color}</td>
@@ -350,7 +359,8 @@ export async function generateInvoicePDF(
   const groupedLines = groupInvoiceLines(lines);
   const grandTotals = calculateGrandTotals(groupedLines);
   const scale = commonScale(lines.map((l) => l.items?.size_scale));
-  const labels = SIZE_COLUMNS.map((c) => sizeLabel(scale, c) ?? "-");
+  const mixed = new Set(groupedLines.map((g) => g.scale)).size > 1;
+  const labels = SIZE_COLUMNS.map((c) => (mixed ? "" : sizeLabel(scale, c) ?? "-"));
 
   // Create high-quality PDF with better settings
   const doc = new jsPDF({
@@ -443,7 +453,14 @@ export async function generateInvoicePDF(
   yPos += 6;
 
   // Items table - compact styling
-  const tableData = groupedLines.map((line) => [
+  const headerRows = new Set<number>();
+  const tableData: any[][] = [];
+  groupedLines.forEach((line, idx) => {
+    if (mixed && (idx === 0 || groupedLines[idx - 1].scale !== line.scale)) {
+      headerRows.add(tableData.length);
+      tableData.push([scaleGroupName(line.scale), "", ...SIZE_COLUMNS.map((c) => sizeLabel(line.scale, c) ?? "-"), "", "", ""]);
+    }
+    tableData.push([
     line.artNo,
     line.color,
     line.sizes[39] || "-",
@@ -456,7 +473,8 @@ export async function generateInvoicePDF(
     line.totalPairs.toString(),
     line.unitPrice?.toFixed(2) || "0.00",
     line.lineTotal?.toFixed(2) || "0.00",
-  ]);
+    ]);
+  });
 
   // Add totals row
   tableData.push([
@@ -506,6 +524,10 @@ export async function generateInvoicePDF(
       11: { cellWidth: 22, halign: "right" },
     },
     didParseCell: (data) => {
+      if (data.section === "body" && headerRows.has(data.row.index)) {
+        data.cell.styles.fillColor = [235, 235, 235];
+        data.cell.styles.fontStyle = "bold";
+      }
       if (data.row.index === tableData.length - 1) {
         data.cell.styles.fillColor = [224, 231, 255];
         data.cell.styles.fontStyle = "bold";
