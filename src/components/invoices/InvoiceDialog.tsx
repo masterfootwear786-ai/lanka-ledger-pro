@@ -9,7 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
-import { SIZE_COLUMNS, commonScale, itemScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, documentScales, itemScale, sizeLabel } from "@/lib/sizeScale";
+import { SizeRangeHeading } from './SizeRangeHeading';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -633,7 +634,7 @@ export function InvoiceDialog({ open, onOpenChange, onSuccess, invoice }: Invoic
 
   const lineScaleOf = (l: any) =>
     itemScale(l.art_no, items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
-  const invoiceScale = commonScale(
+  const invoiceScales = documentScales(
     lineItems
       .filter((l: any) => l.art_no && l.color)
       .map((l: any) => lineScaleOf(l))
@@ -890,9 +891,9 @@ export function InvoiceDialog({ open, onOpenChange, onSuccess, invoice }: Invoic
                 <div className="grid grid-cols-[40px_100px_80px_repeat(7,60px)_60px_80px_80px_60px] gap-1 mb-2 text-xs font-semibold">
                   <div className="text-center">✓</div>
                   <div>DSG. No</div>
-                  <div>CLR</div>
+                  <div>CLR<SizeRangeHeading scales={invoiceScales} /></div>
                   {SIZE_COLUMNS.map((col) => (
-                    <div key={col} className="text-center">{sizeLabel(invoiceScale, col) ?? "–"}</div>
+                    <div key={col} className="text-center pt-4"><SizeRangeHeading scales={invoiceScales} column={col} /></div>
                   ))}
                   <div className="text-center">Pairs</div>
                   <div className="text-right">Price</div>

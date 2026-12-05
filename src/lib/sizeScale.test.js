@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { sizeLabel, activeColumns, commonScale, scaleOrder, itemScale } from './sizeScale.ts';
+import { sizeLabel, activeColumns, commonScale, scaleOrder, itemScale, documentScales } from './sizeScale.ts';
 const labels = (s) => activeColumns(s).map((c) => sizeLabel(s, c));
 
 describe('size scale', () => {
@@ -20,6 +20,12 @@ describe('size scale', () => {
     expect(commonScale(['6-10', '36-40'])).toBe('39-45');
   });
   test('bill shows gents before ladies', () => expect(scaleOrder('6-10')).toBeLessThan(scaleOrder('36-40')));
+  test('mixed invoice keeps Gents and Ladies ranges instead of Standard', () => {
+    expect(documentScales(['36-40', '6-10', '36-40'])).toEqual(['6-10', '36-40']);
+  });
+  test('chosen 6-10 and 39-45 ranges both remain on the same invoice', () => {
+    expect(documentScales(['39-45', '6-10'])).toEqual(['6-10', '39-45']);
+  });
 });
 
 import { sizeText, artNoOf } from './sizeScale.ts';

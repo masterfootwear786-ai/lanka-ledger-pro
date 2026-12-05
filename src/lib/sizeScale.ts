@@ -47,6 +47,12 @@ export function scaleOrder(scale: SizeScale): number {
   return ['6-10', '36-40', '35-39', '1-5', '39-45'].indexOf(scale);
 }
 
+/** All ranges used on a document, without substituting Standard for mixed items. */
+export function documentScales(scales: unknown[]): SizeScale[] {
+  const unique = [...new Set(scales.map(normalizeScale))];
+  return unique.length ? unique.sort((a, b) => scaleOrder(a) - scaleOrder(b)) : ['39-45'];
+}
+
 /** Art No prefixes that fix an item's size range. */
 const ART_NO_SCALES: [string, SizeScale][] = [
   ['AJ106', '6-10'],

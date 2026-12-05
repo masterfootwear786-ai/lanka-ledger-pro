@@ -1,6 +1,6 @@
-# Sales stock availability
+# Item size choice and mixed invoice headings
 
-- [x] Add a read-only Stock page to Sales with Art No, colour and size quantities.
-- [x] Support combined, Lorry and Warehouse stock views without editing controls.
-- [x] Add the Sales menu entry, route and permission mapping.
-- [x] Test stock calculations and verify the page in the Sales workspace.
+- [x] Add size range choice when creating and editing inventory items.
+- [x] Show every selected range stacked in invoice create and edit headings.
+- [x] Show the same stacked ranges in invoice preview.
+- [x] Run size tests and verify item selection and mixed-invoice headings while signed in, with temporary browser-only item fixtures and no saved records.

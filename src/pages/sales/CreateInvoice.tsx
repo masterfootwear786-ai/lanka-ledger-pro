@@ -9,7 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2, ArrowLeft, Truck, Warehouse } from "lucide-react";
-import { SIZE_COLUMNS, commonScale, itemScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, documentScales, itemScale, sizeLabel } from "@/lib/sizeScale";
+import { SizeRangeHeading } from '@/components/invoices/SizeRangeHeading';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
@@ -792,7 +793,7 @@ export default function CreateInvoice() {
 
   const lineScaleOf = (l: any) =>
     itemScale(l.art_no, items.find((i: any) => i.code === l.art_no && i.color === l.color)?.size_scale);
-  const invoiceScale = commonScale(
+  const invoiceScales = documentScales(
     lineItems
       .filter((l) => l.art_no && l.color)
       .map((l) => lineScaleOf(l))
@@ -1136,9 +1137,9 @@ export default function CreateInvoice() {
                     <span className="text-[10px]">All</span>
                   </div>
                   <div>DSG. No</div>
-                  <div>CLR</div>
+                  <div>CLR<SizeRangeHeading scales={invoiceScales} /></div>
                   {SIZE_COLUMNS.map((col) => (
-                    <div key={col} className="text-center">{sizeLabel(invoiceScale, col) ?? "–"}</div>
+                    <div key={col} className="text-center pt-4"><SizeRangeHeading scales={invoiceScales} column={col} /></div>
                   ))}
                   <div className="text-center">Pairs</div>
                   <div className="text-right">Price</div>

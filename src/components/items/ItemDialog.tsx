@@ -10,6 +10,7 @@ import { Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ColorDialog } from "./ColorDialog";
+import { SIZE_SCALES, itemScale, normalizeScale, scaleFromArtNo } from '@/lib/sizeScale';
 
 interface ItemDialogProps {
   open: boolean;
@@ -29,6 +30,7 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
     color: "",
     description: "",
     uom: "Pairs",
+    size_scale: normalizeScale('39-45'),
     sale_price: "",
     purchase_price: "",
     low_stock_threshold: "10",
@@ -65,6 +67,7 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
         color: item.color || "",
         description: item.description || "",
         uom: item.uom || "EA",
+        size_scale: itemScale(item.code, item.size_scale),
         sale_price: item.sale_price?.toString() || "",
         purchase_price: item.purchase_price?.toString() || "",
         low_stock_threshold: item.low_stock_threshold?.toString() || "10",
@@ -79,6 +82,7 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
         color: "",
         description: "",
         uom: "Pairs",
+        size_scale: normalizeScale('39-45'),
         sale_price: "",
         purchase_price: "",
         low_stock_threshold: "10",
@@ -112,6 +116,7 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
         // Edit mode - update single item
         const data = {
           ...formData,
+          size_scale: itemScale(formData.code, formData.size_scale),
           company_id: profile.company_id,
           sale_price: formData.sale_price ? parseFloat(formData.sale_price) : 0,
           purchase_price: formData.purchase_price ? parseFloat(formData.purchase_price) : 0,
@@ -151,6 +156,7 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
           color: color,
           description: formData.description,
           uom: formData.uom,
+          size_scale: itemScale(formData.code, formData.size_scale),
           stock_quantity: 0, // Always start with 0 stock
           sale_price: formData.sale_price ? parseFloat(formData.sale_price) : 0,
           purchase_price: formData.purchase_price ? parseFloat(formData.purchase_price) : 0,
@@ -178,7 +184,7 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{item ? "Edit Item" : "Add Item"}</DialogTitle>
         </DialogHeader>
@@ -286,6 +292,22 @@ export function ItemDialog({ open, onOpenChange, item, onSuccess }: ItemDialogPr
                 </Button>
               </div>
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="size-scale">Size Range</Label>
+            <Select
+              value={itemScale(formData.code, formData.size_scale)}
+              disabled={scaleFromArtNo(formData.code) !== null}
+              onValueChange={(value) => setFormData({ ...formData, size_scale: normalizeScale(value) })}
+            >
+              <SelectTrigger id="size-scale"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {SIZE_SCALES.map((scale) => (
+                  <SelectItem key={scale.value} value={scale.value}>{scale.group} {scale.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="space-y-2">
