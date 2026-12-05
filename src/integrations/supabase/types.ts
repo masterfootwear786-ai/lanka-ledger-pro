@@ -1511,6 +1511,7 @@ export type Database = {
           name: string
           purchase_price: number | null
           sale_price: number | null
+          size_scale: string
           stock_quantity: number | null
           tax_code: string | null
           track_inventory: boolean | null
@@ -1535,6 +1536,7 @@ export type Database = {
           name: string
           purchase_price?: number | null
           sale_price?: number | null
+          size_scale?: string
           stock_quantity?: number | null
           tax_code?: string | null
           track_inventory?: boolean | null
@@ -1558,6 +1560,7 @@ export type Database = {
           name?: string
           purchase_price?: number | null
           sale_price?: number | null
+          size_scale?: string
           stock_quantity?: number | null
           tax_code?: string | null
           track_inventory?: boolean | null
