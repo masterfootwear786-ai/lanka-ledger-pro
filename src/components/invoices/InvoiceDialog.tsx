@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Plus, Trash2 } from "lucide-react";
+import { SIZE_COLUMNS, commonScale, sizeLabel } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -630,6 +631,12 @@ export function InvoiceDialog({ open, onOpenChange, onSuccess, invoice }: Invoic
 
   const totals = calculateTotals();
 
+  const invoiceScale = commonScale(
+    lineItems
+      .filter((l: any) => l.art_no && l.color)
+      .map((l: any) => items.find((i) => i.code === l.art_no && i.color === l.color)?.size_scale)
+  );
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
@@ -881,13 +888,9 @@ export function InvoiceDialog({ open, onOpenChange, onSuccess, invoice }: Invoic
                   <div className="text-center">✓</div>
                   <div>DSG. No</div>
                   <div>CLR</div>
-                  <div className="text-center">39</div>
-                  <div className="text-center">40</div>
-                  <div className="text-center">41</div>
-                  <div className="text-center">42</div>
-                  <div className="text-center">43</div>
-                  <div className="text-center">44</div>
-                  <div className="text-center">45</div>
+                  {SIZE_COLUMNS.map((col) => (
+                    <div key={col} className="text-center">{sizeLabel(invoiceScale, col) ?? "–"}</div>
+                  ))}
                   <div className="text-center">Pairs</div>
                   <div className="text-right">Price</div>
                   <div className="text-right">Amount</div>

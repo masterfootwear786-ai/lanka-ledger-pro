@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Search, Eye, Edit, Trash2, Printer, Send, Download, FileText } from "lucide-react";
 import { SendDocumentDropdown } from "@/components/documents/SendDocumentDropdown";
+import { commonScale, sizeLabel } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { generateInvoicePrintContent, generateInvoicePDF } from "@/lib/invoicePdfGenerator";
 import { PasswordPromptDialog } from "@/components/PasswordPromptDialog";
@@ -406,6 +407,8 @@ export default function Invoices() {
     }
   };
 
+  const previewScale = commonScale(invoiceLines.map((l: any) => l.items?.size_scale));
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -785,13 +788,13 @@ export default function Invoices() {
                         <TableHead className="w-20 font-bold border-r">Art No</TableHead>
                         <TableHead className="min-w-[200px] font-bold border-r">Description</TableHead>
                         <TableHead className="w-20 text-center font-bold border-r">Color</TableHead>
-                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">39</TableHead>
-                        <TableHead className="w-12 text-center font-bold border-r">40</TableHead>
-                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">41</TableHead>
-                        <TableHead className="w-12 text-center font-bold border-r">42</TableHead>
-                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">43</TableHead>
-                        <TableHead className="w-12 text-center font-bold border-r">44</TableHead>
-                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">45</TableHead>
+                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">{sizeLabel(previewScale, "39") ?? "–"}</TableHead>
+                        <TableHead className="w-12 text-center font-bold border-r">{sizeLabel(previewScale, "40") ?? "–"}</TableHead>
+                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">{sizeLabel(previewScale, "41") ?? "–"}</TableHead>
+                        <TableHead className="w-12 text-center font-bold border-r">{sizeLabel(previewScale, "42") ?? "–"}</TableHead>
+                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">{sizeLabel(previewScale, "43") ?? "–"}</TableHead>
+                        <TableHead className="w-12 text-center font-bold border-r">{sizeLabel(previewScale, "44") ?? "–"}</TableHead>
+                        <TableHead className="w-12 bg-primary/5 text-center font-bold border-r">{sizeLabel(previewScale, "45") ?? "–"}</TableHead>
                         <TableHead className="w-24 text-center font-bold border-r">Total Pairs</TableHead>
                         <TableHead className="w-28 text-right font-bold border-r">Unit Price</TableHead>
                         <TableHead className="w-32 text-right font-bold">Line Total</TableHead>
