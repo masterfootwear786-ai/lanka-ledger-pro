@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { SizeScale, activeColumns, normalizeScale, sizeLabel } from "@/lib/sizeScale";
 
 interface StockBySizeDialogProps {
   open: boolean;
@@ -19,6 +20,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState<any[]>([]);
   const [currentStock, setCurrentStock] = useState<any>({});
+  const [sizeScale, setSizeScale] = useState<SizeScale>("39-45");
   const [formData, setFormData] = useState({
     item_id: "",
     size_39: 0,
@@ -49,6 +51,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
           ...resetSizes,
           item_id: preSelectedItem.id,
         });
+        setSizeScale(normalizeScale(preSelectedItem.size_scale));
         fetchCurrentStock(preSelectedItem.id);
       } else {
         setFormData({
@@ -56,6 +59,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
           ...resetSizes,
         });
         setCurrentStock({});
+        setSizeScale("39-45");
       }
     }
   }, [open, preSelectedItem]);
@@ -63,7 +67,7 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
   const fetchItems = async () => {
     const { data, error } = await supabase
       .from("items")
-      .select("id, code, color, name, low_stock_threshold")
+      .select("id, code, color, name, low_stock_threshold, size_scale")
       .eq("track_inventory", true)
       .eq("active", true)
       .order("code");
@@ -114,8 +118,6 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
       if (!profile?.company_id) throw new Error("No company found");
 
       // Update or insert stock for each size
-      const sizes = ['39', '40', '41', '42', '43', '44', '45'] as const;
-      
       // Helper function to update or insert stock for a specific stock type
       const updateStockForType = async (targetStockType: string, size: string, quantity: number) => {
         const { data: existing } = await supabase
@@ -157,7 +159,14 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
         }
       };
       
-      for (const size of sizes) {
+      // Remember the size range chosen for this item
+      const { error: scaleError } = await supabase
+        .from("items")
+        .update({ size_scale: sizeScale } as any)
+        .eq("id", formData.item_id);
+      if (scaleError) throw scaleError;
+
+      for (const size of activeColumns(sizeScale)) {
         const quantity = formData[`size_${size}` as keyof typeof formData] as number;
         
         if (quantity !== 0) {
@@ -196,6 +205,8 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
               value={formData.item_id}
               onValueChange={(value) => {
                 setFormData({ ...formData, item_id: value });
+                const picked = items.find((i) => i.id === value);
+                setSizeScale(normalizeScale(picked?.size_scale));
                 fetchCurrentStock(value);
               }}
             >
@@ -217,6 +228,24 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
             )}
           </div>
 
+          <div className="space-y-2">
+            <Label>Size range</Label>
+            <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Size range">
+              {(["39-45", "6-10"] as const).map((scale) => (
+                <Button
+                  key={scale}
+                  type="button"
+                  role="radio"
+                  aria-checked={sizeScale === scale}
+                  variant={sizeScale === scale ? "default" : "outline"}
+                  onClick={() => setSizeScale(scale)}
+                >
+                  {scale === "39-45" ? "39 – 45" : "6 – 10"}
+                </Button>
+              ))}
+            </div>
+          </div>
+
           <div className="border rounded-lg p-4">
             <Label className="text-base font-semibold mb-3 block">Add Stock by Size</Label>
             <p className="text-sm text-muted-foreground mb-4">
@@ -230,14 +259,14 @@ export function StockBySizeDialog({ open, onOpenChange, preSelectedItem, stockTy
               </div>
             )}
             <div className="grid grid-cols-4 gap-4">
-              {(['39', '40', '41', '42', '43', '44', '45'] as const).map((size) => {
+              {activeColumns(sizeScale).map((size) => {
                 const currentQty = currentStock[`size_${size}`] || 0;
                 const addingQty = formData[`size_${size}` as keyof typeof formData] as number;
                 const newTotal = currentQty + addingQty;
                 
                 return (
                   <div key={size} className="space-y-2">
-                    <Label>Size {size}</Label>
+                    <Label>Size {sizeLabel(sizeScale, size)}</Label>
                     {currentQty > 0 && (
                       <div className="text-xs text-muted-foreground">
                         Current: {currentQty}

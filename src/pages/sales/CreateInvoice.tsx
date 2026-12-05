@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Trash2, ArrowLeft, Truck, Warehouse } from "lucide-react";
+import { SIZE_COLUMNS, commonScale, sizeLabel } from "@/lib/sizeScale";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
@@ -789,6 +790,12 @@ export default function CreateInvoice() {
 
   const totals = calculateTotals();
 
+  const invoiceScale = commonScale(
+    lineItems
+      .filter((l) => l.art_no && l.color)
+      .map((l) => items.find((i) => i.code === l.art_no && i.color === l.color)?.size_scale)
+  );
+
   return (
     <div className="container mx-auto py-6 space-y-6">
       <div className="flex items-center gap-4">
@@ -1127,13 +1134,9 @@ export default function CreateInvoice() {
                   </div>
                   <div>DSG. No</div>
                   <div>CLR</div>
-                  <div className="text-center">39</div>
-                  <div className="text-center">40</div>
-                  <div className="text-center">41</div>
-                  <div className="text-center">42</div>
-                  <div className="text-center">43</div>
-                  <div className="text-center">44</div>
-                  <div className="text-center">45</div>
+                  {SIZE_COLUMNS.map((col) => (
+                    <div key={col} className="text-center">{sizeLabel(invoiceScale, col) ?? "–"}</div>
+                  ))}
                   <div className="text-center">Pairs</div>
                   <div className="text-right">Price</div>
                   <div className="text-right">Amount</div>
@@ -1235,6 +1238,7 @@ export default function CreateInvoice() {
                       min="0"
                       value={line.size_44 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_44", parseInt(e.target.value) || 0)}
+                      disabled={invoiceScale === "6-10"}
                       className="h-8 text-xs text-center"
                       placeholder="0"
                     />
@@ -1243,6 +1247,7 @@ export default function CreateInvoice() {
                       min="0"
                       value={line.size_45 || ""}
                       onChange={(e) => updateLineItem(line.id, "size_45", parseInt(e.target.value) || 0)}
+                      disabled={invoiceScale === "6-10"}
                       className="h-8 text-xs text-center"
                       placeholder="0"
                     />

@@ -100,7 +100,7 @@ export function SendDocumentDropdown({
       if (!invoiceLines || invoiceLines.length === 0) {
         const { data: fetchedLines } = await supabase
           .from("invoice_lines")
-          .select("*")
+          .select("*, items(size_scale)")
           .eq("invoice_id", document.id)
           .order("line_no", { ascending: true });
         invoiceLines = fetchedLines || [];

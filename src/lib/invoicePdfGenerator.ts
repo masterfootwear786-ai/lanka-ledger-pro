@@ -1,3 +1,4 @@
+import { SIZE_COLUMNS, commonScale, sizeLabel } from "@/lib/sizeScale";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -32,6 +33,7 @@ interface CompanyData {
 interface InvoiceLine {
   description?: string;
   item_id?: string;
+  items?: { size_scale?: string | null } | null;
   size_39?: number;
   size_40?: number;
   size_41?: number;
@@ -130,6 +132,8 @@ export function generateInvoicePrintContent(
 ): string {
   const groupedLines = groupInvoiceLines(lines);
   const grandTotals = calculateGrandTotals(groupedLines);
+  const scale = commonScale(lines.map((l) => l.items?.size_scale));
+  const labels = SIZE_COLUMNS.map((c) => sizeLabel(scale, c) ?? "-");
 
   return `
     <!DOCTYPE html>
@@ -217,13 +221,13 @@ export function generateInvoicePrintContent(
               <tr>
                 <th>Art No</th>
                 <th>Color</th>
-                <th class="size-col">39</th>
-                <th class="size-col">40</th>
-                <th class="size-col">41</th>
-                <th class="size-col">42</th>
-                <th class="size-col">43</th>
-                <th class="size-col">44</th>
-                <th class="size-col">45</th>
+                <th class="size-col">${labels[0]}</th>
+                <th class="size-col">${labels[1]}</th>
+                <th class="size-col">${labels[2]}</th>
+                <th class="size-col">${labels[3]}</th>
+                <th class="size-col">${labels[4]}</th>
+                <th class="size-col">${labels[5]}</th>
+                <th class="size-col">${labels[6]}</th>
                 <th class="size-col">Total</th>
                 <th class="price-col">Unit Price</th>
                 <th class="price-col">Line Total</th>
@@ -345,6 +349,8 @@ export async function generateInvoicePDF(
 ): Promise<jsPDF> {
   const groupedLines = groupInvoiceLines(lines);
   const grandTotals = calculateGrandTotals(groupedLines);
+  const scale = commonScale(lines.map((l) => l.items?.size_scale));
+  const labels = SIZE_COLUMNS.map((c) => sizeLabel(scale, c) ?? "-");
 
   // Create high-quality PDF with better settings
   const doc = new jsPDF({
@@ -470,7 +476,7 @@ export async function generateInvoicePDF(
 
   autoTable(doc, {
     startY: yPos,
-    head: [["Art No", "Color", "39", "40", "41", "42", "43", "44", "45", "Pairs", "Price", "Total"]],
+    head: [["Art No", "Color", ...labels, "Pairs", "Price", "Total"]],
     body: tableData,
     styles: { 
       fontSize: 7, 

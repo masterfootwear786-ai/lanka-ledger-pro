@@ -141,7 +141,7 @@ export default function Invoices() {
     try {
       const { data: lines, error } = await supabase
         .from("invoice_lines")
-        .select("*")
+        .select("*, items(size_scale)")
         .eq("invoice_id", invoice.id)
         .order("line_no", { ascending: true });
 
@@ -198,7 +198,7 @@ export default function Invoices() {
         // Fetch invoice lines before soft delete
         const { data: invoiceLines } = await supabase
           .from("invoice_lines")
-          .select("*")
+          .select("*, items(size_scale)")
           .eq("invoice_id", invoiceToDelete.id);
 
         // Only restore stock if NOT bin option selected
@@ -325,7 +325,7 @@ export default function Invoices() {
     try {
       const { data: lines } = await supabase
         .from("invoice_lines")
-        .select("*")
+        .select("*, items(size_scale)")
         .eq("invoice_id", invoice.id)
         .order("line_no", { ascending: true });
 
@@ -335,7 +335,7 @@ export default function Invoices() {
         .eq("id", invoice.company_id)
         .single();
 
-      const printContent = generateInvoicePrintContent(invoice, lines || [], company);
+      const printContent = generateInvoicePrintContent(invoice, (lines || []) as any, company);
 
       const printWindow = window.open('', '_blank');
       if (printWindow) {
@@ -360,7 +360,7 @@ export default function Invoices() {
     try {
       const { data: lines } = await supabase
         .from("invoice_lines")
-        .select("*")
+        .select("*, items(size_scale)")
         .eq("invoice_id", invoice.id)
         .order("line_no", { ascending: true });
 
@@ -370,7 +370,7 @@ export default function Invoices() {
         .eq("id", invoice.company_id)
         .single();
 
-      const doc = await generateInvoicePDF(invoice, lines || [], company);
+      const doc = await generateInvoicePDF(invoice, (lines || []) as any, company);
       
       // Create filename with shop name, city, and invoice number
       const shopName = (invoice.customer?.name || 'Customer').replace(/[^a-zA-Z0-9]/g, '_').substring(0, 30);
