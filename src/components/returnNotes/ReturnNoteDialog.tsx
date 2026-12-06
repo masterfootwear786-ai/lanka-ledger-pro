@@ -150,8 +150,12 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
     const item = items.find(i => i.id === itemId);
     if (item) {
       const updatedLines = [...lines];
+      const previousLine = updatedLines[index];
+      const nextScale = itemScale(item.code, item.size_scale);
       updatedLines[index] = {
-        ...updatedLines[index],
+        ...previousLine,
+        ...returnNoteQuantities(previousLine, nextScale, item.sale_price || 0, lineScaleOf(previousLine) !== nextScale),
+        item,
         item_id: itemId,
         description: `${item.code} - ${item.name}`,
         unit_price: item.sale_price || 0,
@@ -160,16 +164,13 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
     }
   };
 
-  const handleSizeChange = (index: number, size: string, value: number) => {
+  const handleSizeChange = (index: number, size: ReturnSizeField, value: number) => {
     const updatedLines = [...lines];
-    (updatedLines[index] as any)[size] = value;
-    
     const line = updatedLines[index];
-    const totalQty = (line.size_39 || 0) + (line.size_40 || 0) + (line.size_41 || 0) +
-                     (line.size_42 || 0) + (line.size_43 || 0) + (line.size_44 || 0) + (line.size_45 || 0);
-    line.quantity = totalQty;
-    line.line_total = totalQty * line.unit_price;
-    
+    updatedLines[index] = {
+      ...line,
+      ...returnNoteQuantities({ ...line, [size]: value }, lineScaleOf(line), line.unit_price),
+    };
     setLines(updatedLines);
   };
 
@@ -203,7 +204,11 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
       toast.error("Return note number is required");
       return;
     }
-    if (lines.filter(l => l.quantity > 0).length === 0) {
+    const savedLines = lines.map(line => ({
+      ...line,
+      ...returnNoteQuantities(line, lineScaleOf(line), line.unit_price),
+    }));
+    if (savedLines.filter(l => l.quantity > 0).length === 0) {
       toast.error("Please add at least one line item with quantity");
       return;
     }
@@ -220,7 +225,7 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
         .single();
       if (!profile?.company_id) throw new Error("No company found");
 
-      const grandTotal = calculateGrandTotal();
+      const grandTotal = savedLines.reduce((sum, line) => sum + line.line_total, 0);
       const noteData = {
         company_id: profile.company_id,
         customer_id: formData.customer_id,
@@ -254,7 +259,7 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
         noteId = data.id;
       }
 
-      const lineItems = lines
+      const lineItems = savedLines
         .filter(l => l.quantity > 0)
         .map((line, index) => ({
           return_note_id: noteId,
@@ -310,8 +315,8 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
           <DialogTitle>{returnNote ? "Edit Return Note" : "Create Return Note"}</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
-          <div className="grid grid-cols-4 gap-4">
+        <div className="min-w-0 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <Label>Return Note No</Label>
               <Input
@@ -372,18 +377,12 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
               </Button>
             </div>
 
-            <div className="border rounded-lg overflow-x-auto">
+            <div className="max-w-full border rounded-lg overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead className="w-[200px]">Item</TableHead>
-                    <TableHead className="text-center w-14">39</TableHead>
-                    <TableHead className="text-center w-14">40</TableHead>
-                    <TableHead className="text-center w-14">41</TableHead>
-                    <TableHead className="text-center w-14">42</TableHead>
-                    <TableHead className="text-center w-14">43</TableHead>
-                    <TableHead className="text-center w-14">44</TableHead>
-                    <TableHead className="text-center w-14">45</TableHead>
+                    <TableHead colSpan={7} className="text-center">Sizes</TableHead>
                     <TableHead className="text-center w-16">Qty</TableHead>
                     <TableHead className="text-right w-24">Price</TableHead>
                     <TableHead className="text-right w-28">Total</TableHead>
@@ -406,20 +405,32 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
                             ))}
                           </SelectContent>
                         </Select>
+                        {line.item_id && <p className="mt-1 text-xs text-muted-foreground">{scaleGroupName(lineScaleOf(line))} · {lineScaleOf(line)}</p>}
                       </TableCell>
-                      {["size_39", "size_40", "size_41", "size_42", "size_43", "size_44", "size_45"].map((size) => (
-                        <TableCell key={size} className="p-1">
-                          <Input
-                            type="number"
-                            min="0"
-                            value={(line as any)[size] || ""}
-                            disabled={sizeLabel(lineScaleOf(line), size.slice(5) as SizeColumn) === null}
-                            placeholder={sizeLabel(lineScaleOf(line), size.slice(5) as SizeColumn) ?? "–"}
-                            onChange={(e) => handleSizeChange(index, size, parseInt(e.target.value) || 0)}
-                            className="w-14 text-center p-1"
-                          />
-                        </TableCell>
-                      ))}
+                      {SIZE_COLUMNS.map((column) => {
+                        const label = sizeLabel(lineScaleOf(line), column);
+                        const field: ReturnSizeField = `size_${column}`;
+                        return (
+                          <TableCell key={column} className="p-1">
+                            {label !== null && line.item_id ? (
+                              <div className="space-y-1">
+                                <Label htmlFor={`return-${index}-${column}`} className="block text-center text-xs">{label}</Label>
+                                <Input
+                                  id={`return-${index}-${column}`}
+                                  aria-label={`Line ${index + 1}, size ${label} returned pairs`}
+                                  type="number"
+                                  min="0"
+                                  step="1"
+                                  value={line[field] || ""}
+                                  placeholder="0"
+                                  onChange={(e) => handleSizeChange(index, field, Number(e.target.value) || 0)}
+                                  className="w-14 text-center p-1"
+                                />
+                              </div>
+                            ) : <span className="block w-14 text-center text-muted-foreground">–</span>}
+                          </TableCell>
+                        );
+                      })}
                       <TableCell className="text-center font-medium">{line.quantity}</TableCell>
                       <TableCell className="p-1">
                         <Input

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { artNoOf, sizeText } from "@/lib/sizeScale";
+import { artNoOf, itemScale, scaleGroupName, sizeText } from "@/lib/sizeScale";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -645,7 +645,10 @@ export default function ReturnNotes() {
                 <TableBody>
                   {noteLines.map((line) => (
                     <TableRow key={line.id}>
-                      <TableCell>{line.item?.code || line.description}</TableCell>
+                      <TableCell>
+                        {line.item?.code || line.description}
+                        <p className="text-xs text-muted-foreground">{scaleGroupName(itemScale(line.item?.code || artNoOf(line.description), line.item?.size_scale))} · {itemScale(line.item?.code || artNoOf(line.description), line.item?.size_scale)}</p>
+                      </TableCell>
                       <TableCell>{line.item?.color || '-'}</TableCell>
                       <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 39, line.size_39, line.item?.size_scale)}</TableCell>
                       <TableCell className="text-center">{sizeText(artNoOf(line.item?.code || line.description), 40, line.size_40, line.item?.size_scale)}</TableCell>
