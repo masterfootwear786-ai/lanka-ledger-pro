@@ -18,7 +18,7 @@ import { useProfile } from '@/hooks/useProfile';
 import { useUserPermissions } from '@/hooks/useUserPermissions';
 import { getWorkspaceLanding, WorkspaceId } from '@/lib/workspaces';
 import { cn } from '@/lib/utils';
-import masterLogo from '@/assets/master-logo.png';
+import vortexLogo from '@/assets/vortex-logo.png.asset.json';
 
 const workspaceTiles: Array<{
   id: WorkspaceId;
@@ -102,9 +102,9 @@ const WorkspaceSelector = () => {
 
       <header className="relative z-10 flex h-20 items-center justify-between border-b border-border/50 bg-background/80 px-5 backdrop-blur-xl md:px-10">
         <div className="flex items-center gap-3">
-          <img src={masterLogo} alt="Master Footwear" className="h-11 w-11 rounded-xl object-contain" />
+          <img src={vortexLogo.url} alt="VORTEX FOOTWEAR" className="h-11 w-11 rounded-xl object-contain" />
           <div>
-            <p className="font-display text-lg font-bold leading-tight">Master Footwear</p>
+            <p className="font-display text-lg font-bold leading-tight">VORTEX FOOTWEAR</p>
             <p className="text-xs text-muted-foreground">Business Management</p>
           </div>
         </div>

@@ -134,7 +134,7 @@ const Dashboard = () => {
                 </div>
               )}
               <span className="text-lg font-medium text-foreground/80">
-                {company?.name || 'Master Footwear'}
+                {company?.name || 'VORTEX FOOTWEAR'}
               </span>
             </div>
             

@@ -319,7 +319,7 @@ export default function SendDocuments() {
     doc.setTextColor(255, 255, 255);
     const headerX = company?.logo_url ? 50 : pageWidth / 2;
     const headerAlign = company?.logo_url ? "left" : "center";
-    doc.text(company?.name || "MASTER FOOTWEAR (PVT) LTD", headerX, 18, { align: headerAlign as any });
+    doc.text(company?.name || "VORTEX FOOTWEAR (PVT) LTD", headerX, 18, { align: headerAlign as any });
     
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
@@ -787,7 +787,7 @@ export default function SendDocuments() {
           stats: selectedStats,
           message,
           pdfBase64,
-          companyName: company?.name || "Master Footwear",
+          companyName: company?.name || "VORTEX FOOTWEAR",
         },
       });
 
@@ -829,7 +829,7 @@ export default function SendDocuments() {
     }
 
     const whatsappMessage = `
-*${company?.name || "MASTER FOOTWEAR"}*
+*${company?.name || "VORTEX FOOTWEAR"}*
 Customer Statement for ${selectedContactData.name}
 
 📊 *Summary*

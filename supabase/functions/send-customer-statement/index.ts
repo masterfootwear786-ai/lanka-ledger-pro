@@ -35,7 +35,7 @@ const handler = async (req: Request): Promise<Response> => {
       stats,
       message,
       pdfBase64,
-      companyName = "Master Footwear",
+      companyName = "VORTEX FOOTWEAR",
     }: StatementRequest = await req.json();
 
     console.log("Sending customer statement to:", to);
@@ -61,7 +61,7 @@ const handler = async (req: Request): Promise<Response> => {
     const smtpUser = (Deno.env.get("SMTP_USER") || "").trim();
     const smtpPass = (Deno.env.get("SMTP_PASS") || "").trim();
     const fromEmail = (Deno.env.get("SMTP_FROM_EMAIL") || "info@masterfootwear.lk").trim();
-    const fromName = (Deno.env.get("SMTP_FROM_NAME") || "Master Footwear").trim();
+    const fromName = (Deno.env.get("SMTP_FROM_NAME") || "VORTEX FOOTWEAR").trim();
 
     console.log("Using SMTP Host:", smtpHost);
 

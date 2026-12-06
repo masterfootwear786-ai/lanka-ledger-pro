@@ -4,7 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { LogOut, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import masterLogo from '@/assets/master-logo.png';
+import vortexLogo from '@/assets/vortex-logo.png.asset.json';
 
 export const WaitingPermissions = () => {
   const { signOut } = useAuth();
@@ -49,8 +49,8 @@ export const WaitingPermissions = () => {
           <div className="relative mx-auto w-48 h-48 flex items-center justify-center animate-fade-in">
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/10 to-transparent backdrop-blur-sm" />
             <img 
-              src={masterLogo} 
-              alt="Master Footwear Logo" 
+              src={vortexLogo.url}
+              alt="VORTEX FOOTWEAR Logo"
               className="h-40 w-auto object-contain relative z-10 drop-shadow-2xl animate-float"
               style={{
                 filter: 'drop-shadow(0 0 20px rgba(239, 68, 68, 0.4))',
@@ -66,7 +66,7 @@ export const WaitingPermissions = () => {
           </h1>
           <h2 className="text-2xl md:text-3xl font-bold tracking-wide">
             <span className="bg-gradient-to-r from-red-400 via-red-500 to-red-600 bg-clip-text text-transparent animate-pulse">
-              MASTER FOOTWEAR (PVT) LTD
+              VORTEX FOOTWEAR (PVT) LTD
             </span>
           </h2>
           <p className="text-sm text-white/50 font-medium tracking-[0.3em] mt-2">

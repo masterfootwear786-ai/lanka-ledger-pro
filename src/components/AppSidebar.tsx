@@ -259,13 +259,13 @@ export function AppSidebar() {
             />
           ) : (
             <div className="h-11 w-11 rounded-xl bg-gradient-primary flex items-center justify-center shadow-lg ring-2 ring-primary/20">
-              <span className="text-xl font-display font-black text-primary-foreground tracking-tighter">M</span>
+              <span className="text-xl font-display font-black text-primary-foreground tracking-tighter">V</span>
             </div>
           )}
           {!collapsed && (
             <div className="animate-fade-in">
               <h2 className="font-display font-bold text-sidebar-foreground text-lg tracking-tight leading-tight">
-                {company?.name?.split(' ')[0] || 'Master'}
+                {company?.name?.split(' ')[0] || 'VORTEX'}
               </h2>
               <p className="text-[10px] text-sidebar-foreground/60 font-medium tracking-wide">
                 {company?.name?.split(' ').slice(1).join(' ').toUpperCase() || 'FOOTWEAR PVT LTD'}

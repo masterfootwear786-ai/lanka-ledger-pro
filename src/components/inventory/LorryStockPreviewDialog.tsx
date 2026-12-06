@@ -36,7 +36,7 @@ export function LorryStockPreviewDialog({
   open, 
   onOpenChange, 
   stockData,
-  companyName = "MASTER FOOTWEAR PVT LTD"
+  companyName = "VORTEX FOOTWEAR PVT LTD"
 }: LorryStockPreviewDialogProps) {
   
   const totalValue = stockData.reduce((sum, item) => sum + item.stockValue, 0);

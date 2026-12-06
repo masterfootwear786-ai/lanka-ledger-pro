@@ -5,7 +5,7 @@ const Index = () => {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-background via-background to-primary/5">
       <div className="text-center space-y-8 p-8">
         <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-          Welcome to Master Footwear
+          Welcome to VORTEX FOOTWEAR
         </h1>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-lg">

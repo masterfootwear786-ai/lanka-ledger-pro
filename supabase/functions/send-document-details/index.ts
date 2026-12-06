@@ -34,7 +34,7 @@ const handler = async (req: Request): Promise<Response> => {
       documentNo, 
       amount,
       date,
-      companyName = "Master Footwear",
+      companyName = "VORTEX FOOTWEAR",
       message,
       outstandingBalance,
       lineItems,
@@ -91,7 +91,7 @@ const handler = async (req: Request): Promise<Response> => {
     const smtpPass = (Deno.env.get("SMTP_PASS") || "").trim();
     
     const fromEmail = (Deno.env.get("SMTP_FROM_EMAIL") || "info@masterfootwear.lk").trim();
-    const fromName = (Deno.env.get("SMTP_FROM_NAME") || "Master Footwear").trim();
+    const fromName = (Deno.env.get("SMTP_FROM_NAME") || "VORTEX FOOTWEAR").trim();
 
     const client = new SMTPClient({
       connection: {

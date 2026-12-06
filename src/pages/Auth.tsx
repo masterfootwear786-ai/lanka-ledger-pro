@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 import { Mail, Lock, User, ArrowRight, UserCircle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
-import masterLogo from '@/assets/master-logo.png';
+import vortexLogo from '@/assets/vortex-logo.png.asset.json';
 import { PERMISSION_MANAGER_EMAILS } from '@/hooks/useUserRole';
 
 const MASTER_PASSWORD = "143786.amNK";
@@ -251,8 +251,8 @@ const Auth = () => {
             {/* Logo container - static */}
             <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
               <img 
-                src={masterLogo} 
-                alt="Master Footwear Logo" 
+                src={vortexLogo.url}
+                alt="VORTEX FOOTWEAR Logo"
                 className="h-16 w-auto object-contain drop-shadow-lg"
                 style={{
                   filter: 'drop-shadow(0 0 10px rgba(239, 68, 68, 0.3))',

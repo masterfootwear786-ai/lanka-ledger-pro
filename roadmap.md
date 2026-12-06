@@ -10,3 +10,11 @@
 - [x] Label returned-pair inputs with each item's actual sizes and preserve range metadata when editing.
 - [x] Recalculate totals and prevent unused sizes or range switches from misassigning quantities.
 - [x] Run size tests and verify creation, preview and reopening of a Return Note.
+
+# VORTEX branding and email setup
+
+- [x] Replace the former brand name in app pages and documents.
+- [x] Complete email infrastructure, authentication templates and handler deployment for notify.masterfootwear.lk.
+- [x] Verify the updated name and email setup.
+
+Email activation is waiting on external DNS verification; the authentication handler is deployed.

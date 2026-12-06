@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => ({
         enabled: false,
       },
       manifest: {
-        name: "Master Footwear",
-        short_name: "Master",
+        name: "VORTEX FOOTWEAR",
+        short_name: "VORTEX",
         description: "Complete business management system for sales, purchasing, inventory and accounting",
         theme_color: "#4F46E5",
         background_color: "#ffffff",

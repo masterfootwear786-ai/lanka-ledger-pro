@@ -119,7 +119,7 @@ export function SendDocumentDropdown({
     // Header
     doc.setFontSize(20);
     doc.setFont("helvetica", "bold");
-    doc.text(company.name || "Master Footwear", 14, 20);
+    doc.text(company.name || "VORTEX FOOTWEAR", 14, 20);
 
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
@@ -197,7 +197,7 @@ export function SendDocumentDropdown({
           documentNo: docNo,
           amount: document.grand_total || document.amount || 0,
           date: getDocumentDate(),
-          companyName: companyData?.name || "Master Footwear",
+          companyName: companyData?.name || "VORTEX FOOTWEAR",
           pdfBase64,
         },
       });
@@ -226,7 +226,7 @@ export function SendDocumentDropdown({
       const contactName = getContactName();
       const amount = document.grand_total || document.amount || 0;
       const docDate = new Date(getDocumentDate()).toLocaleDateString();
-      const company = companyData?.name || "Master Footwear";
+      const company = companyData?.name || "VORTEX FOOTWEAR";
 
       // Generate PDF
       const pdfBase64 = await generatePDF();
