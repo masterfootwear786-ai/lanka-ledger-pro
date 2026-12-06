@@ -30,6 +30,16 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { useAuth } from "@/contexts/AuthContext";
 import { format, parse } from "date-fns";
+import { CalendarClock, History } from "lucide-react";
+import { ChequePostponeDialog, type PostponementDraft } from "@/components/cheques/ChequePostponeDialog";
+import { ChequeHistoryDialog } from "@/components/cheques/ChequeHistoryDialog";
+import { ChequeDueNotice } from "@/components/cheques/ChequeDueNotice";
+import {
+  postponeCheque,
+  postponementCount,
+  formatChequeDate,
+  type ChequePostponement,
+} from "@/lib/chequePostponements";
 
 interface ChequeDetail {
   cheque_no: string;
@@ -39,6 +49,7 @@ interface ChequeDetail {
   cheque_branch: string;
   cheque_holder: string;
   status?: 'pending' | 'passed' | 'returned';
+  postponements?: ChequePostponement[];
 }
 
 interface ReceiptWithCheques {
@@ -67,6 +78,8 @@ export default function Cheques() {
   const [companyInfo, setCompanyInfo] = useState<any>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
+  const [postponeTarget, setPostponeTarget] = useState<(ChequeDetail & { receipt_id: string; customer_name?: string }) | null>(null);
+  const [historyTarget, setHistoryTarget] = useState<(ChequeDetail & { customer_name?: string }) | null>(null);
 
   useEffect(() => {
     fetchCheques();
@@ -326,6 +339,45 @@ export default function Cheques() {
           : `Cheque ${chequeNo} marked as ${status}`,
       });
 
+      fetchCheques();
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handlePostpone = async (draft: PostponementDraft) => {
+    const target = postponeTarget;
+    if (!target) return;
+
+    const receipt = receiptsWithCheques.find(r => r.id === target.receipt_id);
+    if (!receipt) return;
+
+    const updatedCheques = postponeCheque(receipt.cheques, target.cheque_no, {
+      newDate: draft.newDate,
+      reason: draft.reason,
+      requestedBy: draft.requestedBy,
+      note: draft.note,
+      recordedBy: user?.email || "unknown",
+    });
+
+    try {
+      const { error: updateError } = await supabase
+        .from('receipts')
+        .update({ reference: JSON.stringify(updatedCheques) })
+        .eq('id', target.receipt_id);
+
+      if (updateError) throw updateError;
+
+      toast({
+        title: "Cheque postponed",
+        description: `Cheque ${target.cheque_no} moved to ${formatChequeDate(draft.newDate)} and the change was recorded.`,
+      });
+
+      setPostponeTarget(null);
       fetchCheques();
     } catch (error: any) {
       toast({
@@ -624,6 +676,13 @@ export default function Cheques() {
         ))}
       </div>
 
+      <ChequeDueNotice
+        items={allChequesRaw}
+        labelOf={(cheque) => cheque.customer_name || ''}
+        docNoOf={(cheque) => cheque.receipt_no}
+        title="Customer cheque dates to watch"
+      />
+
       <Card>
         <CardHeader>
           <CardTitle>Search Cheques</CardTitle>
@@ -735,6 +794,18 @@ export default function Cheques() {
                               <XCircle className="h-4 w-4 mr-2 text-red-500" />
                               Mark as Returned
                             </DropdownMenuItem>
+                            {cheque.status !== 'passed' && cheque.status !== 'returned' ? (
+                              <DropdownMenuItem onClick={() => setPostponeTarget(cheque)}>
+                                <CalendarClock className="h-4 w-4 mr-2 text-amber-500" />
+                                Postpone Date
+                              </DropdownMenuItem>
+                            ) : null}
+                            {postponementCount(cheque) > 0 ? (
+                              <DropdownMenuItem onClick={() => setHistoryTarget(cheque)}>
+                                <History className="h-4 w-4 mr-2" />
+                                Postponement History ({postponementCount(cheque)})
+                              </DropdownMenuItem>
+                            ) : null}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </TableCell>
@@ -853,6 +924,23 @@ export default function Cheques() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <ChequePostponeDialog
+        open={!!postponeTarget}
+        onOpenChange={(open) => { if (!open) setPostponeTarget(null); }}
+        cheque={postponeTarget}
+        partyLabel="Customer"
+        partyName={postponeTarget?.customer_name}
+        onSave={handlePostpone}
+      />
+
+      <ChequeHistoryDialog
+        open={!!historyTarget}
+        onOpenChange={(open) => { if (!open) setHistoryTarget(null); }}
+        cheque={historyTarget}
+        partyLabel="Customer"
+        partyName={historyTarget?.customer_name}
+      />
     </div>
   );
 }

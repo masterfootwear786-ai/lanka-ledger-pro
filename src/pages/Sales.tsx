@@ -18,6 +18,8 @@ import { ActionTiles, type ActionTileItem } from "@/components/workspace/ActionT
 import { ActivityFeed } from "@/components/workspace/ActivityFeed";
 import { StatCard } from "@/components/workspace/StatCard";
 import { WorkspaceHero } from "@/components/workspace/WorkspaceHero";
+import { ChequeDueNotice } from "@/components/cheques/ChequeDueNotice";
+import { useCustomerChequeDueSoon } from "@/hooks/useChequeDueSoon";
 
 export default function Sales() {
   const navigate = useNavigate();
@@ -31,6 +33,7 @@ export default function Sales() {
     myActivity,
     loading,
   } = useWorkspaceStats();
+  const customerCheques = useCustomerChequeDueSoon();
 
   const quickActionItems: (ActionTileItem & { module: ModuleName; subModule?: string })[] = [
     {
@@ -180,6 +183,13 @@ export default function Sales() {
       </div>
 
       <ActionTiles items={quickActions} />
+
+      <ChequeDueNotice
+        items={customerCheques.items}
+        labelOf={(cheque) => cheque.party_name}
+        docNoOf={(cheque) => cheque.doc_no}
+        title="Customer cheque dates to watch"
+      />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {salesModules.map((module) => (

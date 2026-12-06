@@ -6,3 +6,4 @@
 - Return Note entry labels each quantity with the item's actual size; returnNoteQuantities clears unused columns, calculates totals, and resets quantities on range changes so returned pairs are not reassigned to different shoe sizes.
 
 - Authentication emails use the managed auth-email-hook SDK and React Email templates; deploy the handler after template changes so hosted emails match previews.
+- Cheques are stored as a JSON array in the `reference` column of `receipts` (customer) and `bill_payments` (supplier); postponing one moves its `cheque_date` and appends a record to that cheque's `postponements` array through src/lib/chequePostponements.ts, and date reminders read the same array; why: date changes keep a full history without new tables or columns.

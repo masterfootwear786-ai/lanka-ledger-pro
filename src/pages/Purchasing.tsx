@@ -3,10 +3,13 @@ import { Button } from "@/components/ui/button";
 import { FileText, Users, CreditCard, Receipt, Banknote } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ChequeDueNotice } from "@/components/cheques/ChequeDueNotice";
+import { useSupplierChequeDueSoon } from "@/hooks/useChequeDueSoon";
 
 export default function Purchasing() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const supplierCheques = useSupplierChequeDueSoon();
 
   const purchasingModules = [
     {
@@ -77,6 +80,13 @@ export default function Purchasing() {
           </Card>
         ))}
       </div>
+
+      <ChequeDueNotice
+        items={supplierCheques.items}
+        labelOf={(cheque) => cheque.party_name}
+        docNoOf={(cheque) => cheque.doc_no}
+        title="Supplier cheque dates to watch"
+      />
     </div>
   );
 }
