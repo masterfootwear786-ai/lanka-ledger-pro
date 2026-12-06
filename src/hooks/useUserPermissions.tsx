@@ -107,6 +107,7 @@ export const ROUTE_PERMISSION_MAP: Record<string, { module: ModuleName; subModul
   '/purchasing/hot-selling': { module: 'hot_selling' },
   '/send-documents': { module: 'send_documents' },
   // Sales
+  '/sales': { module: 'sales' },
   '/sales/stock': { module: 'sales' },
   '/sales/orders': { module: 'sales', subModule: 'orders' },
   '/sales/create-order': { module: 'sales', subModule: 'orders' },

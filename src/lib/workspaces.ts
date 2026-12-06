@@ -49,6 +49,7 @@ export const getWorkspaceLanding = (
 
   const candidates: Record<Exclude<WorkspaceId, 'admin' | 'chat'>, string[]> = {
     sales: [
+      '/sales',
       '/sales/orders',
       '/sales/invoices',
       '/sales/receipts',

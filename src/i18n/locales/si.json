@@ -88,6 +88,7 @@
     "inactive": "අක්‍රීය"
   },
   "sales": {
+    "orders": "ඇණවුම්",
     "invoices": "ඉන්වොයිසි",
     "creditNotes": "ණය සටහන්",
     "receipts": "ලදුපත්",

@@ -40,6 +40,7 @@ import { isRouteInWorkspace } from '@/lib/workspaces';
 
 // Map URL paths to sub-module keys
 const URL_TO_SUBMODULE: Record<string, { module: ModuleName; subModule?: string }> = {
+  '/sales': { module: 'sales' },
   '/sales/orders': { module: 'sales', subModule: 'orders' },
   '/sales/stock': { module: 'sales' },
   '/sales/invoices': { module: 'sales', subModule: 'invoices' },
@@ -107,6 +108,7 @@ export function AppSidebar() {
 
   const isActiveRoute = (url: string) => {
     if (url === '/') return location.pathname === '/';
+    if (url === '/sales') return location.pathname === '/sales';
     return location.pathname.startsWith(url);
   };
 
@@ -141,6 +143,7 @@ export function AppSidebar() {
   }, [permissionsLoading, isAdmin, hasAnyPermission, t, activeWorkspace]);
 
   const salesItems = [
+    { title: 'Overview', url: '/sales' },
     { title: 'Orders', url: '/sales/orders' },
     { title: t('sales.invoices'), url: '/sales/invoices' },
     { title: 'Return Notes', url: '/sales/return-notes' },

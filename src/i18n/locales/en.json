@@ -88,6 +88,7 @@
     "inactive": "Inactive"
   },
   "sales": {
+    "orders": "Orders",
     "invoices": "Invoices",
     "creditNotes": "Credit Notes",
     "receipts": "Receipts",

@@ -48,6 +48,12 @@ describe('workspace access rules', () => {
     expect(getWorkspaceLanding('sales', false, canAccess)).toBe('/sales/invoices');
   });
 
+  test('sales landing opens the sales overview page with quick actions when accessible', () => {
+    expect(getWorkspaceLanding('sales', false, allowAll)).toBe('/sales');
+    expect(isRouteInWorkspace('/sales', 'sales')).toBe(true);
+    expect(isRouteInWorkspace('/sales', 'office')).toBe(false);
+  });
+
   test('a workspace without any assigned feature has no landing page', () => {
     expect(getWorkspaceLanding('store', false, () => false)).toBeNull();
   });
