@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { SizeColumn, artNoOf, itemScale, sizeLabel } from "@/lib/sizeScale";
+import { SIZE_COLUMNS, artNoOf, itemScale, sizeLabel, scaleGroupName } from "@/lib/sizeScale";
+import { ReturnSizeField, returnNoteQuantities } from "@/lib/returnNoteSizes";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,7 @@ interface ReturnNoteDialogProps {
 
 interface LineItem {
   id?: string;
+  item?: { code: string; size_scale?: string } | null;
   item_id: string | null;
   description: string;
   unit_price: number;
@@ -40,7 +42,7 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
   const [customers, setCustomers] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
   const lineScaleOf = (line: LineItem) => {
-    const item = items.find((i) => i.id === line.item_id);
+    const item = items.find((i) => i.id === line.item_id) ?? line.item;
     return itemScale(item?.code ?? artNoOf(line.description), item?.size_scale);
   };
   const [formData, setFormData] = useState({
@@ -69,6 +71,7 @@ export function ReturnNoteDialog({ open, onOpenChange, returnNote, existingLines
         if (existingLines && existingLines.length > 0) {
           setLines(existingLines.map(line => ({
             id: line.id,
+            item: line.item,
             item_id: line.item_id,
             description: line.description,
             unit_price: line.unit_price || 0,
