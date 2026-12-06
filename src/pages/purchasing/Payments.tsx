@@ -10,8 +10,12 @@ import { Plus, Search, Eye, Edit, Trash2, Printer, FileText } from "lucide-react
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { PaymentDialog } from "@/components/payments/PaymentDialog";
+import { PaymentPreviewDialog } from "@/components/payments/PaymentPreviewDialog";
+import { paymentCheques, paymentReferenceText } from "@/lib/paymentReference";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+
+const escapeHTML = (value: string) => value.replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character] || character));
 
 export default function Payments() {
   const { t } = useTranslation();
@@ -24,6 +28,7 @@ export default function Payments() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedPayment, setSelectedPayment] = useState<any>(null);
   const [previewDialogOpen, setPreviewDialogOpen] = useState(false);
+  const [previewPayment, setPreviewPayment] = useState<any>(null);
 
   const handlePrintList = () => {
     const printContent = `
@@ -59,7 +64,7 @@ export default function Payments() {
                   <td>${p.payment_no || '-'}</td>
                   <td>${new Date(p.payment_date).toLocaleDateString()}</td>
                   <td>${p.contacts?.name || '-'}</td>
-                  <td>${p.reference || 'Cash'}</td>
+                  <td>${escapeHTML(paymentReferenceText(p.reference)).replace(/\n/g, '<br>')}</td>
                   <td style="text-align: right;">${p.amount?.toLocaleString() || '-'}</td>
                 </tr>
               `).join('')}
@@ -97,7 +102,7 @@ export default function Payments() {
       p.payment_no || '-',
       new Date(p.payment_date).toLocaleDateString(),
       p.contacts?.name || '-',
-      p.reference || 'Cash',
+      paymentReferenceText(p.reference),
       p.amount?.toLocaleString() || '-'
     ]);
 
@@ -200,7 +205,7 @@ export default function Payments() {
               ${payment.reference ? `
                 <div class="detail-row">
                   <span class="detail-label">Reference:</span>
-                  <span class="detail-value">${payment.reference}</span>
+                  <span class="detail-value">${escapeHTML(paymentReferenceText(payment.reference)).replace(/\n/g, '<br>')}</span>
                 </div>
               ` : ''}
               ${payment.notes ? `
@@ -303,12 +308,12 @@ export default function Payments() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold">{t('purchasing.payments')}</h1>
           <p className="text-muted-foreground mt-2">Manage supplier payments</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => setPreviewDialogOpen(true)}>
             <Printer className="h-4 w-4 mr-2" />
             Print
@@ -382,10 +387,27 @@ export default function Payments() {
                     <TableCell className="font-mono font-medium">{payment.payment_no}</TableCell>
                     <TableCell>{new Date(payment.payment_date).toLocaleDateString()}</TableCell>
                     <TableCell>{payment.contacts?.name}</TableCell>
-                    <TableCell>{payment.reference || '-'}</TableCell>
+                    <TableCell className="min-w-44 max-w-60">
+                      {paymentCheques(payment.reference).length > 0 ? (
+                        <div className="space-y-2">
+                          <p className="text-xs font-semibold text-muted-foreground">Cheque</p>
+                          {paymentCheques(payment.reference).slice(0, 2).map((cheque, index) => (
+                            <div key={index} className="space-y-0.5 text-xs border-b pb-1 last:border-0">
+                              <div className="flex justify-between gap-3"><span className="font-mono font-medium break-all">{cheque.cheque_no}</span><span className="font-semibold whitespace-nowrap">Rs. {Number(cheque.amount || 0).toLocaleString()}</span></div>
+                              <p className="text-muted-foreground">{cheque.cheque_date ? new Date(`${cheque.cheque_date.slice(0, 10)}T00:00:00`).toLocaleDateString() : '—'}</p>
+                              {cheque.cheque_bank && <p className="text-muted-foreground break-words">{cheque.cheque_bank}</p>}
+                            </div>
+                          ))}
+                          {paymentCheques(payment.reference).length > 2 && <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => setPreviewPayment(payment)}>View all {paymentCheques(payment.reference).length} cheques</Button>}
+                        </div>
+                      ) : <span className="text-sm break-words">{payment.reference || 'Cash'}</span>}
+                    </TableCell>
                     <TableCell className="text-right">{payment.amount.toLocaleString()}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
+                        <Button variant="ghost" size="sm" onClick={() => setPreviewPayment(payment)} title="Preview" aria-label={`Preview ${payment.payment_no}`}>
+                          <Eye className="h-4 w-4" />
+                        </Button>
                         <Button variant="ghost" size="sm" onClick={() => handleEdit(payment)} title="Edit">
                           <Edit className="h-4 w-4" />
                         </Button>
@@ -405,6 +427,14 @@ export default function Payments() {
         </CardContent>
       </Card>
 
+      <PaymentPreviewDialog payment={previewPayment} onClose={() => setPreviewPayment(null)} onPrint={handlePrint} />
+      <Dialog open={previewDialogOpen} onOpenChange={setPreviewDialogOpen}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader><DialogTitle>Supplier Payments List</DialogTitle></DialogHeader>
+          <Button variant="outline" onClick={handlePrintList}><Printer className="h-4 w-4 mr-2" />Print</Button>
+          <Table><TableHeader><TableRow><TableHead>Payment #</TableHead><TableHead>Supplier</TableHead><TableHead>Method</TableHead><TableHead className="text-right">Amount</TableHead></TableRow></TableHeader><TableBody>{filteredPayments.map(payment => <TableRow key={payment.id}><TableCell>{payment.payment_no}</TableCell><TableCell>{payment.contacts?.name}</TableCell><TableCell className="whitespace-pre-line">{paymentReferenceText(payment.reference)}</TableCell><TableCell className="text-right">{Number(payment.amount).toLocaleString()}</TableCell></TableRow>)}</TableBody></Table>
+        </DialogContent>
+      </Dialog>
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

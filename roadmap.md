@@ -18,3 +18,8 @@
 - [x] Verify the updated name and email setup.
 
 Email activation is waiting on external DNS verification; the authentication handler is deployed.
+
+# Supplier payment presentation
+- [x] Display cheque details as compact labeled rows, not raw JSON.
+- [x] Add an individual payment Preview action and verify it with saved data.
+- [x] Preserve the instruction to complete future domain-linking requests using prior context; no new domain-linking action was requested here.

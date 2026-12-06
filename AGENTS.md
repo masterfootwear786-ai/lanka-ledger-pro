@@ -7,3 +7,4 @@
 
 - Authentication emails use the managed auth-email-hook SDK and React Email templates; deploy the handler after template changes so hosted emails match previews.
 - Cheques are stored as a JSON array in the `reference` column of `receipts` (customer) and `bill_payments` (supplier); postponing one moves its `cheque_date` and appends a record to that cheque's `postponements` array through src/lib/chequePostponements.ts, and date reminders read the same array; why: date changes keep a full history without new tables or columns.
+- Supplier payment lists, exports and previews parse cheque references with paymentReference helpers; why: stored cheque JSON must render as readable payment details without changing storage.
