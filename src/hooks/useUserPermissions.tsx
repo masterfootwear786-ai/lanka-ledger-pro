@@ -109,6 +109,9 @@ export const ROUTE_PERMISSION_MAP: Record<string, { module: ModuleName; subModul
   // Sales
   '/sales': { module: 'sales' },
   '/sales/stock': { module: 'sales' },
+  // Workspace landing pages
+  '/store': { module: 'inventory' },
+  '/office': { module: 'sales' },
   '/sales/orders': { module: 'sales', subModule: 'orders' },
   '/sales/create-order': { module: 'sales', subModule: 'orders' },
   '/sales/invoices': { module: 'sales', subModule: 'invoices' },
@@ -154,6 +157,7 @@ export const ROUTE_PERMISSION_MAP: Record<string, { module: ModuleName; subModul
   '/settings/trash': { module: 'settings', subModule: 'trash' },
   '/settings/app-update': { module: 'settings', subModule: 'app_update' },
   '/settings/sales-rep-activity': { module: 'settings', subModule: 'sales_rep_activity' },
+  '/settings/activity-log': { module: 'settings', subModule: 'activity_log' },
 };
 
 export const useUserPermissions = () => {

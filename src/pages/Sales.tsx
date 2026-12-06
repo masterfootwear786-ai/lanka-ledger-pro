@@ -1,5 +1,3 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
   Boxes,
@@ -8,79 +6,92 @@ import {
   FileText,
   PackageX,
   Receipt,
+  ShoppingCart,
   Users,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import { useUserPermissions, type ModuleName } from "@/hooks/useUserPermissions";
+import { useWorkspaceStats } from "@/hooks/useWorkspaceStats";
+import { ActionTiles, type ActionTileItem } from "@/components/workspace/ActionTiles";
+import { ActivityFeed } from "@/components/workspace/ActivityFeed";
+import { StatCard } from "@/components/workspace/StatCard";
+import { WorkspaceHero } from "@/components/workspace/WorkspaceHero";
 
 export default function Sales() {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { canView } = useUserPermissions();
+  const {
+    invoicesToday,
+    ordersToday,
+    receiptsToday,
+    items,
+    myActivity,
+    loading,
+  } = useWorkspaceStats();
 
-  const quickActions = [
+  const quickActionItems: (ActionTileItem & { module: ModuleName; subModule?: string })[] = [
     {
       title: "Create Invoice",
       description: "Generate new sales invoice",
       icon: FileText,
-      gradient: "bg-gradient-primary",
-      shadowColor: "shadow-[0_10px_40px_-10px_hsl(239_84%_67%/0.5)]",
+      accent: "primary",
       path: "/sales/invoices",
-      module: "sales" as ModuleName,
+      module: "sales",
       subModule: "invoices",
     },
     {
       title: "Create Order",
       description: "Start a new sales order",
       icon: ClipboardList,
-      gradient: "bg-gradient-success",
-      shadowColor: "shadow-[0_10px_40px_-10px_hsl(160_84%_39%/0.5)]",
+      accent: "success",
       path: "/sales/orders",
-      module: "sales" as ModuleName,
+      module: "sales",
       subModule: "orders",
     },
     {
       title: "Add Receipt",
       description: "Record customer payment",
       icon: Receipt,
-      gradient: "bg-gradient-secondary",
-      shadowColor: "shadow-[0_10px_40px_-10px_hsl(199_89%_48%/0.5)]",
+      accent: "secondary",
       path: "/sales/receipts",
-      module: "sales" as ModuleName,
+      module: "sales",
       subModule: "receipts",
     },
     {
       title: "Return Note",
       description: "Process customer returns",
       icon: PackageX,
-      gradient: "bg-gradient-warning",
-      shadowColor: "shadow-[0_10px_40px_-10px_hsl(38_92%_50%/0.5)]",
+      accent: "warning",
       path: "/sales/return-notes",
-      module: "sales" as ModuleName,
+      module: "sales",
       subModule: "return_notes",
     },
     {
       title: "Add Customer",
       description: "Register new customer",
       icon: Users,
-      gradient: "bg-gradient-danger",
-      shadowColor: "shadow-[0_10px_40px_-10px_hsl(0_84%_60%/0.5)]",
+      accent: "danger",
       path: "/sales/customers",
-      module: "customers" as ModuleName,
+      module: "customers",
       subModule: "customers",
     },
     {
       title: "Check Stock",
       description: "See available stock by Art No and size",
       icon: Boxes,
-      gradient: "bg-gradient-dark",
-      shadowColor: "shadow-[0_10px_40px_-10px_hsl(222_47%_11%/0.5)]",
+      accent: "dark",
       path: "/sales/stock",
-      module: "sales" as ModuleName,
+      module: "sales",
       subModule: undefined,
     },
-  ].filter((action) => canView(action.module, action.subModule));
+  ];
+
+  const quickActions: ActionTileItem[] = quickActionItems
+    .filter((action) => canView(action.module, action.subModule))
+    .map(({ module, subModule, ...tile }) => tile);
 
   const salesModules = [
     {
@@ -128,77 +139,80 @@ export default function Sales() {
   ];
 
   return (
-    <div className="container mx-auto p-6 space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">{t("app.sales")}</h1>
-        <p className="text-muted-foreground mt-2">
-          Manage your sales operations and customer relationships
-        </p>
+    <div className="container mx-auto space-y-8 p-6">
+      <WorkspaceHero
+        title="Sales"
+        subtitle="Orders, invoices, receipts and customers — everything you need to close the sale."
+        icon={ShoppingCart}
+      />
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <StatCard
+          label="Invoices today"
+          value={invoicesToday.count}
+          icon={FileText}
+          hint={`Worth ${invoicesToday.total.toLocaleString("en-LK", { maximumFractionDigits: 0 })}`}
+          loading={loading}
+        />
+        <StatCard
+          label="Orders today"
+          value={ordersToday}
+          icon={ClipboardList}
+          hint="New orders raised"
+          loading={loading}
+        />
+        <StatCard
+          label="Collections today"
+          value={receiptsToday.count}
+          icon={Receipt}
+          tone="success"
+          hint={`Received ${receiptsToday.total.toLocaleString("en-LK", { maximumFractionDigits: 0 })}`}
+          loading={loading}
+        />
+        <StatCard
+          label="Low stock items"
+          value={items.lowStock}
+          icon={Boxes}
+          tone={items.lowStock > 0 ? "warning" : "success"}
+          hint="Check before promising"
+          loading={loading}
+        />
       </div>
 
-      {quickActions.length > 0 && (
-        <div className="space-y-4">
-          <h2 className="text-lg font-display font-semibold text-foreground/80">Quick Actions</h2>
-
-          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {quickActions.map((action, index) => {
-              const Icon = action.icon;
-              return (
-                <Card
-                  key={action.title}
-                  className={`group relative overflow-hidden border-0 ${action.gradient} text-primary-foreground ${action.shadowColor} hover:shadow-xl transition-all duration-500 cursor-pointer hover:scale-[1.02] hover:-translate-y-1 animate-fade-in`}
-                  style={{ animationDelay: `${index * 100}ms` }}
-                  onClick={() => navigate(action.path)}
-                >
-                  {/* Decorative circles */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12 group-hover:scale-150 transition-transform duration-500" />
-                  <div className="absolute bottom-0 left-0 w-20 h-20 bg-white/5 rounded-full translate-y-10 -translate-x-10 group-hover:scale-150 transition-transform duration-500" />
-
-                  {/* Shimmer effect on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                  </div>
-
-                  <CardContent className="p-5 flex flex-col items-center justify-center text-center min-h-[160px] relative z-10">
-                    <div className="p-3 bg-white/20 rounded-xl mb-3 group-hover:bg-white/30 group-hover:scale-110 transition-all duration-300">
-                      <Icon className="h-7 w-7" />
-                    </div>
-                    <h3 className="font-display font-semibold text-base mb-1">{action.title}</h3>
-                    <p className="text-xs text-white/70 mb-2">{action.description}</p>
-                    <ArrowRight className="h-4 w-4 opacity-0 group-hover:opacity-100 translate-x-0 group-hover:translate-x-1 transition-all duration-300" />
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      <ActionTiles items={quickActions} />
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {salesModules.map((module) => (
-          <Card
+          <div
             key={module.path}
-            className="hover:shadow-lg transition-shadow cursor-pointer"
+            className="cursor-pointer rounded-xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-lg"
             onClick={() => navigate(module.path)}
           >
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className={`p-3 rounded-lg bg-muted ${module.color}`}>
-                  <module.icon className="h-6 w-6" />
-                </div>
-                <div>
-                  <CardTitle className="text-lg">{module.title}</CardTitle>
-                </div>
+            <div className="flex items-center gap-3">
+              <div className={`rounded-lg bg-muted p-2.5 ${module.color}`}>
+                <module.icon className="h-5 w-5" />
               </div>
-              <CardDescription>{module.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full" variant="outline">
-                Open {module.title}
-              </Button>
-            </CardContent>
-          </Card>
+              <h3 className="font-display text-base font-semibold">{module.title}</h3>
+            </div>
+            <p className="mt-2 text-sm text-muted-foreground">{module.description}</p>
+          </div>
         ))}
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-lg font-semibold text-foreground/80">My Activity</h2>
+          <Button variant="ghost" size="sm" onClick={() => navigate("/my-activity")}>
+            View all
+            <ArrowRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+
+        <ActivityFeed
+          entries={myActivity}
+          loading={loading}
+          emptyText="Your invoices, orders, receipts and customer changes will show up here."
+        />
       </div>
     </div>
   );

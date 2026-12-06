@@ -67,6 +67,10 @@ import Trash from "./pages/settings/Trash";
 import Backup from "./pages/settings/Backup";
 import RoutesSettings from "./pages/settings/Routes";
 import SalesRepActivity from "./pages/settings/SalesRepActivity";
+import ActivityLog from "./pages/settings/ActivityLog";
+import MyActivity from "./pages/MyActivity";
+import Store from "./pages/Store";
+import Office from "./pages/Office";
 import AppUpdate from "./pages/settings/AppUpdate";
 import Profile from "./pages/Profile";
 import Communications from "./pages/Communications";
@@ -134,6 +138,9 @@ const App = () => (
                 <Route path="/" element={<ProtectedRoute standalone><WorkspaceSelector /></ProtectedRoute>} />
                 <Route path="/dashboard" element={<ProtectedRoute><PermissionGuard module="dashboard"><Dashboard /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+                <Route path="/my-activity" element={<ProtectedRoute><MyActivity /></ProtectedRoute>} />
+                <Route path="/store" element={<ProtectedRoute><PermissionGuard module="inventory"><Store /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/office" element={<ProtectedRoute><PermissionGuard module="sales"><Office /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/send-documents" element={<ProtectedRoute><SendDocuments /></ProtectedRoute>} />
                 <Route path="/communications" element={<ProtectedRoute><Communications /></ProtectedRoute>} />
                 {/* Main module routes */}
@@ -197,6 +204,7 @@ const App = () => (
                 <Route path="/settings/backup" element={<ProtectedRoute><PermissionGuard module="settings"><Backup /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/settings/routes" element={<ProtectedRoute><PermissionGuard module="settings"><RoutesSettings /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/settings/sales-rep-activity" element={<ProtectedRoute><PermissionGuard module="settings"><SalesRepActivity /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/settings/activity-log" element={<ProtectedRoute><PermissionGuard module="settings"><ActivityLog /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/settings/app-update" element={<ProtectedRoute><PermissionGuard module="settings"><AppUpdate /></PermissionGuard></ProtectedRoute>} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

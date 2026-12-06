@@ -15,6 +15,8 @@ import {
   MessageCircle,
   LayoutGrid,
   Boxes,
+  Activity,
+  ScrollText,
 } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -41,6 +43,9 @@ import { isRouteInWorkspace } from '@/lib/workspaces';
 // Map URL paths to sub-module keys
 const URL_TO_SUBMODULE: Record<string, { module: ModuleName; subModule?: string }> = {
   '/sales': { module: 'sales' },
+  '/store': { module: 'inventory' },
+  '/office': { module: 'sales' },
+  '/settings/activity-log': { module: 'settings', subModule: 'activity_log' },
   '/sales/orders': { module: 'sales', subModule: 'orders' },
   '/sales/stock': { module: 'sales' },
   '/sales/invoices': { module: 'sales', subModule: 'invoices' },
@@ -143,6 +148,7 @@ export function AppSidebar() {
   }, [permissionsLoading, isAdmin, hasAnyPermission, t, activeWorkspace]);
 
   const salesItems = [
+    { title: 'Overview', url: '/office' },
     { title: 'Overview', url: '/sales' },
     { title: 'Orders', url: '/sales/orders' },
     { title: t('sales.invoices'), url: '/sales/invoices' },
@@ -167,6 +173,7 @@ export function AppSidebar() {
   ];
 
   const inventoryItems = [
+    { title: 'Overview', url: '/store' },
     { title: t('inventory.items'), url: '/inventory/items' },
   ];
 
@@ -352,6 +359,23 @@ export function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             )}
+            {/* A person's own history is available from every workspace */}
+            <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <NavLink
+                  to="/my-activity"
+                  className={({ isActive }) => cn(
+                    "water-ripple flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200",
+                    isActive
+                      ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-lg"
+                      : "text-sidebar-foreground/80 hover:text-sidebar-foreground"
+                  )}
+                >
+                  <Activity className="h-4 w-4 shrink-0 z-10" />
+                  {!collapsed && <span>My Activity</span>}
+                </NavLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
 
@@ -443,6 +467,24 @@ export function AppSidebar() {
                   >
                     <Settings className="h-4 w-4 shrink-0 z-10" />
                     {!collapsed && <span>{t('app.settings')}</span>}
+                  </NavLink>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+            {activeWorkspace === 'admin' && (
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <NavLink
+                    to="/settings/activity-log"
+                    className={({ isActive }) => cn(
+                      "water-ripple flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200",
+                      isActive
+                        ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-lg"
+                        : "text-sidebar-foreground/80 hover:text-sidebar-foreground"
+                    )}
+                  >
+                    <ScrollText className="h-4 w-4 shrink-0 z-10" />
+                    {!collapsed && <span>Activity Log</span>}
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>

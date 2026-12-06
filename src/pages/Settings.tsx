@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Settings as SettingsIcon, Building2, Users, DollarSign, Tag, Shield, Trash2, Download, Database, MapPin, Activity, RefreshCw } from "lucide-react";
+import { Settings as SettingsIcon, Building2, Users, DollarSign, Tag, Shield, Trash2, Download, Database, MapPin, Activity, RefreshCw, ScrollText } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useUserPermissions } from "@/hooks/useUserPermissions";
@@ -67,6 +67,14 @@ export default function Settings() {
       path: "/settings/sales-rep-activity",
       color: "text-purple-600 dark:text-purple-400",
       subModule: "sales_rep_activity",
+    },
+    {
+      title: "Activity Log",
+      description: "See who did what, and when, across the company",
+      icon: ScrollText,
+      path: "/settings/activity-log",
+      color: "text-indigo-600 dark:text-indigo-400",
+      subModule: "activity_log",
     },
     {
       title: t('settings.taxRates'),

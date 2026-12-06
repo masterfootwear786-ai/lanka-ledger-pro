@@ -57,4 +57,24 @@ describe('workspace access rules', () => {
   test('a workspace without any assigned feature has no landing page', () => {
     expect(getWorkspaceLanding('store', false, () => false)).toBeNull();
   });
+
+  test('store landing opens the store overview page', () => {
+    expect(getWorkspaceLanding('store', false, allowAll)).toBe('/store');
+    expect(isRouteInWorkspace('/store', 'store')).toBe(true);
+    expect(isRouteInWorkspace('/store', 'sales')).toBe(false);
+    expect(isRouteInWorkspace('/store', 'office')).toBe(false);
+  });
+
+  test('office landing opens the office overview page', () => {
+    expect(getWorkspaceLanding('office', false, allowAll)).toBe('/office');
+    expect(isRouteInWorkspace('/office', 'office')).toBe(true);
+    expect(isRouteInWorkspace('/office', 'sales')).toBe(false);
+    expect(isRouteInWorkspace('/office', 'store')).toBe(false);
+  });
+
+  test('a person can open their own activity from every workspace', () => {
+    ['sales', 'store', 'chat', 'office', 'admin'].forEach((workspace) => {
+      expect(isRouteInWorkspace('/my-activity', workspace)).toBe(true);
+    });
+  });
 });

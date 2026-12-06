@@ -12,9 +12,10 @@ export const WORKSPACE_LABELS: Record<WorkspaceId, string> = {
 
 const WORKSPACE_ROUTES: Record<WorkspaceId, string[]> = {
   sales: ['/sales', '/accounting/turns', '/purchasing/hot-selling', '/send-documents'],
-  store: ['/inventory'],
+  store: ['/inventory', '/store'],
   chat: ['/communications'],
   office: [
+    '/office',
     '/sales/orders',
     '/sales/invoices',
     '/sales/receipts',
@@ -32,7 +33,16 @@ export const isWorkspaceId = (value: string | null): value is WorkspaceId =>
   value !== null && WORKSPACE_IDS.includes(value as WorkspaceId);
 
 export const isRouteInWorkspace = (pathname: string, workspace: WorkspaceId): boolean => {
-  if (workspace === 'admin' || pathname === '/' || pathname === '/profile') return true;
+  // Workspaces, the workspace landing pages and a person's own history are
+  // reachable from every workspace.
+  if (
+    workspace === 'admin' ||
+    pathname === '/' ||
+    pathname === '/profile' ||
+    pathname === '/my-activity'
+  ) {
+    return true;
+  }
 
   return WORKSPACE_ROUTES[workspace].some(
     (route) => pathname === route || pathname.startsWith(`${route}/`),
@@ -58,6 +68,7 @@ export const getWorkspaceLanding = (
       '/send-documents',
     ],
     store: [
+      '/store',
       '/inventory/items',
       '/inventory/stock',
       '/inventory/main-stock',
@@ -65,6 +76,7 @@ export const getWorkspaceLanding = (
       '/inventory/warehouse',
     ],
     office: [
+      '/office',
       '/accounting/expenses',
       '/sales/orders',
       '/sales/invoices',

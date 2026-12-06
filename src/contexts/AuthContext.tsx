@@ -16,6 +16,67 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const SIGN_IN_LOGGED_KEY = 'vortex-sign-in-logged';
+
+/**
+ * One sign-in record per browser session: a row in login_history plus a
+ * "Signed in" entry in the activity log, so both the login report and the
+ * activity timeline agree.
+ */
+const recordSignIn = async (user: User) => {
+  if (sessionStorage.getItem(SIGN_IN_LOGGED_KEY) === user.id) return;
+  sessionStorage.setItem(SIGN_IN_LOGGED_KEY, user.id);
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('company_id')
+    .eq('id', user.id)
+    .single();
+
+  await supabase.from('login_history').insert({
+    user_id: user.id,
+    company_id: profile?.company_id ?? null,
+    user_agent: navigator.userAgent,
+  });
+
+  if (profile?.company_id) {
+    await supabase.from('activity_logs').insert({
+      user_id: user.id,
+      company_id: profile.company_id,
+      action_type: 'login',
+      entity_type: 'session',
+      entity_name: 'Signed in',
+    });
+  }
+};
+
+/** Marks the sign-out on the login history and the activity timeline. */
+const recordSignOut = async (user: User) => {
+  sessionStorage.removeItem(SIGN_IN_LOGGED_KEY);
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('company_id')
+    .eq('id', user.id)
+    .single();
+
+  await supabase
+    .from('login_history')
+    .update({ logout_at: new Date().toISOString() })
+    .eq('user_id', user.id)
+    .is('logout_at', null);
+
+  if (profile?.company_id) {
+    await supabase.from('activity_logs').insert({
+      user_id: user.id,
+      company_id: profile.company_id,
+      action_type: 'logout',
+      entity_type: 'session',
+      entity_name: 'Signed out',
+    });
+  }
+};
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -23,10 +84,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
+      async (event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
+
+        if (event === 'SIGNED_IN' && session?.user) {
+          await recordSignIn(session.user);
+        }
       }
     );
 
@@ -38,6 +103,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Ensure profile exists for any authenticated user (handles rejected users logging in again)
       if (session?.user) {
         await ensureUserProfile(session.user);
+        await recordSignIn(session.user);
       }
     });
 
@@ -92,6 +158,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signOut = async () => {
+    if (user) {
+      await recordSignOut(user);
+    }
     await supabase.auth.signOut();
   };
 
