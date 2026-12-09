@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MessageCircle, Send } from "lucide-react";
+import { Mail, MessageCircle, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { generateInvoicePDFBase64 } from "@/lib/invoicePdfGenerator";
+import { FunctionsHttpError } from "@supabase/supabase-js";
+import { DraftMessageDialog, type DraftedMessage } from "./DraftMessageDialog";
 
 interface SendDocumentDropdownProps {
   documentType: "invoice" | "order" | "bill" | "receipt" | "return_note";
@@ -31,6 +33,7 @@ export function SendDocumentDropdown({
   companyData,
 }: SendDocumentDropdownProps) {
   const [sending, setSending] = useState(false);
+  const [draftOpen, setDraftOpen] = useState(false);
 
   const getDocumentNo = () => {
     switch (documentType) {
@@ -176,11 +179,11 @@ export function SendDocumentDropdown({
     return pdfBase64;
   };
 
-  const handleSendEmail = async () => {
+  const handleSendEmail = async (draft?: DraftedMessage): Promise<boolean> => {
     const email = getContactEmail();
     if (!email) {
       toast.error("No email address found for this contact");
-      return;
+      return false;
     }
 
     setSending(true);
@@ -199,25 +202,35 @@ export function SendDocumentDropdown({
           date: getDocumentDate(),
           companyName: companyData?.name || "VORTEX FOOTWEAR",
           pdfBase64,
+          subject: draft?.subject,
+          body: draft?.emailBody,
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        if (error instanceof FunctionsHttpError) {
+          const details = await error.context.json().catch(() => null);
+          throw new Error(details?.error?.message || error.message);
+        }
+        throw error;
+      }
 
       toast.success(`${documentType.replace("_", " ")} sent to ${email}`);
+      return true;
     } catch (error: any) {
       console.error("Error sending email:", error);
       toast.error(error.message || "Failed to send email");
+      return false;
     } finally {
       setSending(false);
     }
   };
 
-  const handleSendWhatsApp = async () => {
+  const handleSendWhatsApp = async (draft?: DraftedMessage): Promise<boolean> => {
     const phone = getContactPhone();
     if (!phone) {
       toast.error("No phone number found for this contact");
-      return;
+      return false;
     }
 
     setSending(true);
@@ -243,7 +256,7 @@ export function SendDocumentDropdown({
       const fileName = `${documentType.replace("_", "-")}-${docNo}.pdf`;
       const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
 
-      const message = `*${company}*\n\n` +
+      const message = draft?.whatsappMessage?.trim() || `*${company}*\n\n` +
         `Dear ${contactName},\n\n` +
         `Please find your ${documentType.replace("_", " ")} details:\n\n` +
         `📄 ${documentType.replace("_", " ").toUpperCase()}: ${docNo}\n` +
@@ -278,20 +291,23 @@ export function SendDocumentDropdown({
           : cleanPhone;
 
         setTimeout(() => {
-          window.open(`https://wa.me/${formattedPhone}`, "_blank");
+          window.open(`https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`, "_blank");
         }, 500);
       }
+      return true;
     } catch (error: any) {
       console.error("Error sending WhatsApp:", error);
       if (error.name !== "AbortError") {
         toast.error("Failed to share document");
       }
+      return false;
     } finally {
       setSending(false);
     }
   };
 
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" title="Send" disabled={sending}>
@@ -299,15 +315,37 @@ export function SendDocumentDropdown({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={handleSendEmail} disabled={sending}>
+        <DropdownMenuItem onClick={() => setDraftOpen(true)} disabled={sending}>
+          <Sparkles className="mr-2 h-4 w-4" />
+          Write message with AI
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => handleSendEmail()} disabled={sending}>
           <Mail className="mr-2 h-4 w-4" />
           Send via Email
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={handleSendWhatsApp} disabled={sending}>
+        <DropdownMenuItem onClick={() => handleSendWhatsApp()} disabled={sending}>
           <MessageCircle className="mr-2 h-4 w-4" />
           Send via WhatsApp
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    {draftOpen && (
+      <DraftMessageDialog
+        open={draftOpen}
+        onOpenChange={setDraftOpen}
+        documentLabel={documentType.replace("_", " ").replace(/^./, (c) => c.toUpperCase())}
+        documentNo={getDocumentNo()}
+        date={getDocumentDate()}
+        amount={document.grand_total || document.amount || 0}
+        contactName={getContactName()}
+        companyName={companyData?.name || "VORTEX FOOTWEAR"}
+        email={getContactEmail()}
+        phone={getContactPhone()}
+        sending={sending}
+        onSendEmail={handleSendEmail}
+        onSendWhatsApp={handleSendWhatsApp}
+      />
+    )}
+    </>
   );
 }

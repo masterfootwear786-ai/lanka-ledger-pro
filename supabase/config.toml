@@ -7,3 +7,5 @@ project_id = "fmwbtytzecwneovwerrx"
     verify_jwt = false
   [functions.send-document-details]
     verify_jwt = false
+  [functions.draft-document-message]
+    verify_jwt = false

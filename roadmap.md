@@ -23,3 +23,8 @@ Email activation is waiting on external DNS verification; the authentication han
 - [x] Display cheque details as compact labeled rows, not raw JSON.
 - [x] Add an individual payment Preview action and verify it with saved data.
 - [x] Preserve the instruction to complete future domain-linking requests using prior context; no new domain-linking action was requested here.
+
+# AI-written document messages
+- [x] Add "Write message with AI" to the Send menu of invoices, orders, bills, receipts and return notes (language, tone, recipient notes).
+- [x] Send the reviewed message by email (PDF attached) or WhatsApp.
+- [ ] Automatic WhatsApp sending without opening the WhatsApp app waits on the owner connecting a WhatsApp Business account.
