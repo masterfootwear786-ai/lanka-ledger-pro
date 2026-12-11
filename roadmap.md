@@ -1,5 +1,12 @@
 # Item size choice and mixed invoice headings
 
+# Fixed invoice email format
+- [x] Create a reusable branded invoice email with customer, dates, line items, totals and attachment notice.
+- [x] Route standard and reviewed AI invoice messages through the same template using saved invoice details.
+- [x] Deploy the sender and preview; verify desktop/mobile rendering, input-safety tests and the signed-in invoice Send action with email delivery intercepted.
+
+Actual invoice email delivery remains blocked by sender-domain DNS verification; no customer email was sent during testing.
+
 # Same-day fuel fill-ups
 - [x] Make separate same-day fuel amount and odometer entries easy to add, preserve their order, and verify saving and reopening (5,000 + 3,000; readings 12,000 and 12,150).
 

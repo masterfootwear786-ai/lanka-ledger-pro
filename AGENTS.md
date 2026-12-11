@@ -1,5 +1,7 @@
 # Architecture
 
+- Invoice emails use the registered React Email invoice template and dedicated send-invoice-email function; load invoice and recipient through the caller's session so standard and AI-written messages share one layout without trusting browser totals or recipients.
+
 - Turn fuel fill-ups use separate turn_daily_expenses rows on the same date, each with its own amount and odometer; preserve row order with created_at so reopening keeps fuel-trip calculations consistent.
 
 - Workspace selection is a session-scoped presentation layer over the existing permission system; workspace filtering must never replace the route permission guards or server-side access rules.

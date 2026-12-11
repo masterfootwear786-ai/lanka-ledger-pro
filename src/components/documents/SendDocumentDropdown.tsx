@@ -192,8 +192,14 @@ export function SendDocumentDropdown({
       const docNo = getDocumentNo();
       const contactName = getContactName();
 
-      const { data, error } = await supabase.functions.invoke("send-document-details", {
-        body: {
+      const { data, error } = await supabase.functions.invoke(documentType === "invoice" ? "send-invoice-email" : "send-document-details", {
+        body: documentType === "invoice" ? {
+          invoiceId: document.id,
+          sendId: crypto.randomUUID(),
+          pdfBase64,
+          subject: draft?.subject,
+          body: draft?.emailBody,
+        } : {
           to: email,
           contactName,
           documentType: documentType.replace("_", " ").toUpperCase(),
@@ -215,6 +221,7 @@ export function SendDocumentDropdown({
         throw error;
       }
 
+      if (!data?.success) throw new Error(data?.error?.message || "Unable to send this email");
       toast.success(`${documentType.replace("_", " ")} sent to ${email}`);
       return true;
     } catch (error: any) {
