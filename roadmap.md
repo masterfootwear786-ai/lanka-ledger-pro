@@ -1,6 +1,7 @@
 # Item size choice and mixed invoice headings
 
 # Voice assistant
+- [x] Add fast, saved-record lookups for outstanding balances, cheque numbers, Art Nos and size/location stock; verified signed-in balances, both cheque types, actual AJ105 sizes, warehouse follow-up and a real AI natural-language balance question without changing records.
 - [x] Add spoken and typed commands, replies, and fast direct navigation within existing permissions.
 - [x] Use AI to prepare invoice/order details from saved customers, items and prices; require review before saving.
 - [x] Support stock and daily summary enquiries; keep unsupported edits/deletes/sends behind existing screens.

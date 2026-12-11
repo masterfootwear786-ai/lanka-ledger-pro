@@ -1,5 +1,9 @@
 # Architecture
 
+- Keep the pure shoe-size mapping in the functions shared directory and re-export it to the frontend; deployment bundles exclude frontend source, so one shared mapping must be reachable by both environments.
+
+- Assistant financial and stock lookups read paginated caller-session records and return server-calculated fields, not model-calculated figures; statement-style balances include return credits and separate pending cheques, and operational stock sums only Lorry/Warehouse with actual size labels.
+
 - Voice assistant commands use a shared page allowlist and caller-session data plus stored roles/permissions; invoice/order commands only prepare size-aware drafts for the existing form, never save, send, delete or bypass workspace guards.
 
 - Summary detail printing and PDF downloads use the same filtered rows and totals from the page; why: exports match the records the user is viewing without another data query.
