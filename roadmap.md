@@ -1,6 +1,7 @@
 # Item size choice and mixed invoice headings
 
 # Summary tile detail pages
+- [x] Add Print and Download PDF to daily invoice, order, collection and low-stock details; verify all four saved downloads, filtered records and totals, print invocation and content, rendered PDF and phone layout.
 - [x] Open the remaining Store and Office summary cards with matching records and verify signed-in navigation (78 active items, 8 company actions, matching personal item-change count, back navigation and phone width).
 - [x] Make invoice, order, collection and low-stock summary tiles open their matching details.
 - [x] Preserve workspace permissions and match today's dates and low-stock thresholds to the summary counts.
