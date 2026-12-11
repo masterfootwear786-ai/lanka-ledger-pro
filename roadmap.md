@@ -1,5 +1,13 @@
 # Item size choice and mixed invoice headings
 
+# Voice assistant
+- [x] Add spoken and typed commands, replies, and fast direct navigation within existing permissions.
+- [x] Use AI to prepare invoice/order details from saved customers, items and prices; require review before saving.
+- [x] Support stock and daily summary enquiries; keep unsupported edits/deletes/sends behind existing screens.
+- [x] Deploy and test real AI summaries, Romanized Sinhala stock enquiry, invoice draft through the existing form, simulated final speech transcript and mobile layout; six assistant tests pass.
+
+Physical microphone recognition and device speech voices require a supported browser and microphone permission; only transcript handling was simulated. No invoice was saved during verification. Arbitrary edits, deletions and automatic sending are not implemented by the assistant.
+
 # Summary tile detail pages
 - [x] Add Print and Download PDF to daily invoice, order, collection and low-stock details; verify all four saved downloads, filtered records and totals, print invocation and content, rendered PDF and phone layout.
 - [x] Open the remaining Store and Office summary cards with matching records and verify signed-in navigation (78 active items, 8 company actions, matching personal item-change count, back navigation and phone width).

@@ -14,6 +14,8 @@ import { SizeRangeHeading } from '@/components/invoices/SizeRangeHeading';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { assistantDraftSchema, assistantInvoiceLines } from '@/lib/voiceAssistant';
+import { useRef } from 'react';
 
 const invoiceSchema = z.object({
   invoice_no: z.string().min(1, "Invoice number is required"),
@@ -82,6 +84,7 @@ export default function CreateInvoice() {
   const [order, setOrder] = useState<any>(null);
   const [selectAllDiscount, setSelectAllDiscount] = useState(false);
   const [stockType, setStockType] = useState<'lorry' | 'store'>('lorry');
+  const assistantApplied = useRef(false);
 
   const form = useForm<InvoiceFormData>({
     resolver: zodResolver(invoiceSchema),
@@ -122,6 +125,27 @@ export default function CreateInvoice() {
       setSelectedCustomer(null);
     }
   }, [form.watch("customer_id"), customers]);
+
+  useEffect(() => {
+    if (id || assistantApplied.current || !location.state?.assistantDraft || !customers.length || !items.length) return;
+    assistantApplied.current = true;
+    try {
+      const draft = assistantDraftSchema.parse(location.state.assistantDraft);
+      if (!customers.some(customer => customer.id === draft.customerId)) throw new Error('The selected customer is no longer available.');
+      const lines = assistantInvoiceLines(draft, items);
+      form.setValue('customer_id', draft.customerId);
+      form.setValue('invoice_date', draft.date);
+      form.setValue('payment_method', draft.paymentMethod);
+      form.setValue('notes', draft.notes);
+      setDocumentType(draft.documentType);
+      setUseManualEntry(false);
+      setLineItems(lines);
+      navigate(location.pathname, { replace: true, state: null });
+      toast({ title: 'Voice draft ready', description: 'Review the customer, quantities, stock location and totals before saving.' });
+    } catch (error) {
+      toast({ title: 'Unable to apply voice draft', description: error instanceof Error ? error.message : 'Please enter the details again.', variant: 'destructive' });
+    }
+  }, [id, location.state, customers, items, form, navigate, location.pathname, toast]);
 
   const fetchCustomers = async () => {
     const { data } = await supabase

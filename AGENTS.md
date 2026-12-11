@@ -1,5 +1,7 @@
 # Architecture
 
+- Voice assistant commands use a shared page allowlist and caller-session data plus stored roles/permissions; invoice/order commands only prepare size-aware drafts for the existing form, never save, send, delete or bypass workspace guards.
+
 - Summary detail printing and PDF downloads use the same filtered rows and totals from the page; why: exports match the records the user is viewing without another data query.
 
 - Workspace summary detail routes keep the parent module's permission guard and workspace path; daily lists use localDateString and low-stock lists share isLowStockItem with the counters so drill-down records match their tiles.

@@ -13,6 +13,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { useWorkspace } from '@/contexts/WorkspaceContext';
 import { WORKSPACE_LABELS } from '@/lib/workspaces';
+import { VoiceAssistant } from '@/components/VoiceAssistant';
 
 export const TopBar = () => {
   const { theme, setTheme } = useTheme();
@@ -46,6 +47,7 @@ export const TopBar = () => {
       </div>
       
       <div className="flex items-center gap-1 md:gap-2">
+        <VoiceAssistant />
         <Button
           variant="outline"
           size="sm"
