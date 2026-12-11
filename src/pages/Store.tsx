@@ -94,6 +94,7 @@ export default function Store() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatCard
           label="Active items"
+          to={canView('inventory') ? '/inventory/items/active' : undefined}
           value={items.total}
           icon={Package}
           hint="Art numbers in use"
@@ -110,6 +111,7 @@ export default function Store() {
         />
         <StatCard
           label="Stock changes today"
+          to="/store/item-changes"
           value={myActivity.filter((entry) => entry.entity_type === 'items').length}
           icon={Boxes}
           hint="Your edits to items"
@@ -117,6 +119,7 @@ export default function Store() {
         />
         <StatCard
           label="Recent activity"
+          to="/store/recent-activity"
           value={companyActivity.length}
           icon={ArrowRight}
           hint="Latest store actions"

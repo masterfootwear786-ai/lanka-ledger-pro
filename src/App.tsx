@@ -72,6 +72,7 @@ import MyActivity from "./pages/MyActivity";
 import Store from "./pages/Store";
 import Office from "./pages/Office";
 import SummaryDetails from "./pages/workspace/SummaryDetails";
+import ActivitySummaryDetails from "./pages/workspace/ActivitySummaryDetails";
 import AppUpdate from "./pages/settings/AppUpdate";
 import Profile from "./pages/Profile";
 import Communications from "./pages/Communications";
@@ -142,6 +143,9 @@ const App = () => (
                 <Route path="/my-activity" element={<ProtectedRoute><MyActivity /></ProtectedRoute>} />
                 <Route path="/store" element={<ProtectedRoute><PermissionGuard module="inventory"><Store /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/office" element={<ProtectedRoute><PermissionGuard module="sales"><Office /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/store/item-changes" element={<ProtectedRoute><PermissionGuard module="inventory"><ActivitySummaryDetails personal title="Stock changes today" /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/store/recent-activity" element={<ProtectedRoute><PermissionGuard module="inventory"><ActivitySummaryDetails title="Recent activity" /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/office/recent-activity" element={<ProtectedRoute><PermissionGuard module="sales"><ActivitySummaryDetails title="Company actions" /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/send-documents" element={<ProtectedRoute><SendDocuments /></ProtectedRoute>} />
                 <Route path="/communications" element={<ProtectedRoute><Communications /></ProtectedRoute>} />
                 {/* Main module routes */}
@@ -181,6 +185,7 @@ const App = () => (
                 {/* Inventory routes */}
                 <Route path="/inventory/items" element={<ProtectedRoute><PermissionGuard module="inventory"><Items /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/items/low-stock" element={<ProtectedRoute><PermissionGuard module="inventory"><SummaryDetails kind="low-stock" /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/inventory/items/active" element={<ProtectedRoute><PermissionGuard module="inventory"><SummaryDetails kind="active-items" /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/stock" element={<ProtectedRoute><PermissionGuard module="inventory"><Stock /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/main-stock" element={<ProtectedRoute><PermissionGuard module="inventory"><MainStock /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/lorry-stock" element={<ProtectedRoute><PermissionGuard module="inventory"><LorryStock /></PermissionGuard></ProtectedRoute>} />

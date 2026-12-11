@@ -1,10 +1,11 @@
-export type SummaryKind = 'invoices' | 'orders' | 'collections' | 'low-stock';
+export type SummaryKind = 'invoices' | 'orders' | 'collections' | 'low-stock' | 'active-items';
 
 export const SUMMARY_PATHS: Record<SummaryKind, string> = {
   invoices: '/sales/invoices/today',
   orders: '/sales/orders/today',
   collections: '/sales/receipts/today',
   'low-stock': '/sales/stock/low-stock',
+  'active-items': '/inventory/items/active',
 };
 
 export interface StockThresholdItem {

@@ -1,6 +1,7 @@
 # Item size choice and mixed invoice headings
 
 # Summary tile detail pages
+- [x] Open the remaining Store and Office summary cards with matching records and verify signed-in navigation (78 active items, 8 company actions, matching personal item-change count, back navigation and phone width).
 - [x] Make invoice, order, collection and low-stock summary tiles open their matching details.
 - [x] Preserve workspace permissions and match today's dates and low-stock thresholds to the summary counts.
 - [x] Verify all four Sales links and counts while signed in, test daily lists with saved documents on their recorded dates, and check mobile width and stock search.

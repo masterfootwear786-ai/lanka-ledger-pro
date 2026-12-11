@@ -167,6 +167,7 @@ export default function Office() {
         />
         <StatCard
           label="Company actions"
+          to="/office/recent-activity"
           value={companyActivity.length}
           icon={ArrowRight}
           hint="Most recent activity"
