@@ -1,5 +1,9 @@
 # Item size choice and mixed invoice headings
 
+# Same-day fuel fill-ups
+- [x] Make separate same-day fuel amount and odometer entries easy to add, preserve their order, and verify saving and reopening (5,000 + 3,000; readings 12,000 and 12,150).
+
+
 - [x] Add size range choice when creating and editing inventory items.
 - [x] Show every selected range stacked in invoice create and edit headings.
 - [x] Show the same stacked ranges in invoice preview.

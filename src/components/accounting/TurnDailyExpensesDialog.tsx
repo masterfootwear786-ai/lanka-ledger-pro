@@ -17,7 +17,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, Calendar, Fuel, UtensilsCrossed, Hotel, MoreHorizontal, Copy, ArrowLeft } from "lucide-react";
+import { Plus, Trash2, Calendar, Fuel, UtensilsCrossed, Hotel, MoreHorizontal, ArrowLeft } from "lucide-react";
+import { newFuelEntry, fuelTripKm } from "@/lib/turnFuelEntries";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -72,7 +73,8 @@ export function TurnDailyExpensesDialog({
         .from("turn_daily_expenses")
         .select("*")
         .eq("turn_id", turn.id)
-        .order("expense_date", { ascending: true });
+        .order("expense_date", { ascending: true })
+        .order("created_at", { ascending: true });
 
       if (error) throw error;
 
@@ -146,19 +148,8 @@ export function TurnDailyExpensesDialog({
   // Add new row for same date (for multiple fuel entries)
   const handleDuplicateRow = (index: number) => {
     const sourceRow = dailyExpenses[index];
-    const newRow: DailyExpense = {
-      expense_date: sourceRow.expense_date,
-      start_km: 0,
-      end_km: 0,
-      expense_fuel: 0,
-      fuel_km: 0,
-      km: 0,
-      expense_food: 0,
-      expense_accommodation: 0,
-      accommodation_city: "",
-      expense_other: 0,
-      notes: "",
-    };
+    if (!sourceRow) return;
+    const newRow: DailyExpense = newFuelEntry(sourceRow.expense_date);
     
     const updated = [...dailyExpenses];
     updated.splice(index + 1, 0, newRow);
@@ -258,14 +249,16 @@ export function TurnDailyExpensesDialog({
       }
 
       // Delete existing daily expenses for this turn
-      await supabase
+      const { error: deleteError } = await supabase
         .from("turn_daily_expenses")
         .delete()
         .eq("turn_id", turn.id);
+      if (deleteError) throw deleteError;
 
       // Insert new daily expenses
       if (dailyExpenses.length > 0) {
-        const expensesToInsert = dailyExpenses.map((exp) => ({
+        const savedAt = Date.now();
+        const expensesToInsert = dailyExpenses.map((exp, index) => ({
           turn_id: turn.id,
           company_id: companyId,
           expense_date: exp.expense_date,
@@ -280,6 +273,7 @@ export function TurnDailyExpensesDialog({
           expense_other: exp.expense_other || 0,
           notes: exp.notes || null,
           created_by: user.id,
+          created_at: new Date(savedAt + index).toISOString(),
         }));
 
         const { error } = await supabase
@@ -298,7 +292,7 @@ export function TurnDailyExpensesDialog({
 
       const totalExpenses = totalFuel + totalFood + totalAccommodation + totalOther;
 
-      await supabase
+      const { error: updateError } = await supabase
         .from("turns")
         .update({
           expense_fuel: totalFuel,
@@ -311,6 +305,7 @@ export function TurnDailyExpensesDialog({
           turn_end_date: maxDate,
         })
         .eq("id", turn.id);
+      if (updateError) throw updateError;
 
       toast({ title: "Success", description: "Daily expenses saved successfully" });
       onExpensesUpdated();
@@ -440,12 +435,12 @@ export function TurnDailyExpensesDialog({
                   <TableHead className="text-right w-[80px]">Start KM</TableHead>
                   <TableHead className="text-right w-[80px]">End KM</TableHead>
                   <TableHead className="text-right w-[80px] bg-primary/10">Day KM</TableHead>
-                  <TableHead className="text-right w-[100px]">
+                  <TableHead className="text-right w-[150px]">
                     <span className="flex items-center justify-end gap-1">
                       <Fuel className="h-4 w-4 text-amber-500" /> Fuel
                     </span>
                   </TableHead>
-                  <TableHead className="text-right w-[80px]">Fuel KM</TableHead>
+                  <TableHead className="text-right w-[110px]">Fuel Odometer KM</TableHead>
                   <TableHead className="text-right w-[80px] bg-amber-50 dark:bg-amber-950/30">Fuel Trip</TableHead>
                   <TableHead className="text-right w-[100px]">
                     <span className="flex items-center justify-end gap-1">
@@ -475,21 +470,7 @@ export function TurnDailyExpensesDialog({
                   const hasFood = expense.expense_food > 0;
                   const dayKm = (expense.end_km || 0) - (expense.start_km || 0);
                   
-                  // Calculate fuel trip
-                  const getFuelTrip = () => {
-                    if (!expense.fuel_km || expense.fuel_km === 0) return null;
-                    let prevFuelKm = 0;
-                    for (let i = index - 1; i >= 0; i--) {
-                      if (dailyExpenses[i].fuel_km && dailyExpenses[i].fuel_km > 0) {
-                        prevFuelKm = dailyExpenses[i].fuel_km;
-                        break;
-                      }
-                    }
-                    if (prevFuelKm === 0) return null;
-                    return expense.fuel_km - prevFuelKm;
-                  };
-                  
-                  const fuelTrip = getFuelTrip();
+                  const fuelTrip = fuelTripKm(dailyExpenses, index);
                   
                   return (
                     <TableRow key={index} className={`${hasFuel || hasAccommodation || hasOther || hasFood ? 'bg-muted/20' : ''}`}>
@@ -535,10 +516,15 @@ export function TurnDailyExpensesDialog({
                             type="number"
                             step="0.01"
                             value={expense.expense_fuel || ""}
+                            aria-label={`Fuel amount entry ${index + 1}`}
+                            min="0"
                             onChange={(e) => handleUpdateExpense(index, "expense_fuel", parseFloat(e.target.value) || 0)}
                             placeholder="0"
                             className={`h-8 text-sm text-right ${hasFuel ? 'border-amber-300 bg-amber-50/50 dark:bg-amber-950/30' : ''}`}
                           />
+                          <Button variant="outline" size="sm" className="h-7 w-full text-xs" onClick={() => handleDuplicateRow(index)}>
+                            <Plus className="mr-1 h-3 w-3" /> Add Fuel Entry
+                          </Button>
                           {hasFuel && expense.expense_fuel > 0 && (
                             <div className="text-xs text-amber-600 dark:text-amber-400 font-medium px-1">
                               Rs. {expense.expense_fuel.toLocaleString(undefined, { minimumFractionDigits: 2 })}
@@ -551,6 +537,8 @@ export function TurnDailyExpensesDialog({
                           type="number"
                           step="1"
                           value={expense.fuel_km || ""}
+                          aria-label={`Fuel odometer entry ${index + 1}`}
+                          min="0"
                           onChange={(e) => handleUpdateExpense(index, "fuel_km", parseFloat(e.target.value) || 0)}
                           placeholder="0"
                           className={`h-8 text-sm text-right ${hasFuel ? 'border-amber-300 bg-amber-50/50 dark:bg-amber-950/30' : ''}`}
@@ -646,15 +634,6 @@ export function TurnDailyExpensesDialog({
                       </TableCell>
                       <TableCell className="align-top">
                         <div className="flex gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleDuplicateRow(index)}
-                            className="h-7 w-7"
-                            title="Add another entry for same date"
-                          >
-                            <Copy className="h-3 w-3 text-muted-foreground" />
-                          </Button>
                           <Button
                             variant="ghost"
                             size="icon"

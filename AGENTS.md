@@ -1,5 +1,7 @@
 # Architecture
 
+- Turn fuel fill-ups use separate turn_daily_expenses rows on the same date, each with its own amount and odometer; preserve row order with created_at so reopening keeps fuel-trip calculations consistent.
+
 - Workspace selection is a session-scoped presentation layer over the existing permission system; workspace filtering must never replace the route permission guards or server-side access rules.
 - Shoe size ranges: items.size_scale (values in SIZE_SCALES, src/lib/sizeScale.ts) relabels the existing size_39..size_45 columns in order; why: keeps stock and invoice storage unchanged. An Art No prefix (scaleFromArtNo) overrides the stored scale. Bills group lines by scale with a size heading row per group. Orders, return notes, send-documents and stock lists keep 39–45 columns and show non-standard ranges as "qty (size)" via sizeText/stockSizeText/SizeQty; why: mixed-range lists stay readable without changing table layouts.
 - Invoice create, edit and preview headings use documentScales and SizeRangeHeading to stack distinct item ranges; why: mixed invoices must not fall back to misleading Standard labels.
