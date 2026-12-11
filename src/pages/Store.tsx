@@ -101,6 +101,7 @@ export default function Store() {
         />
         <StatCard
           label="Low stock"
+          to={canView('inventory') ? '/inventory/items/low-stock' : undefined}
           value={items.lowStock}
           icon={TrendingDown}
           tone={items.lowStock > 0 ? 'warning' : 'success'}

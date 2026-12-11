@@ -1,5 +1,7 @@
 # Architecture
 
+- Workspace summary detail routes keep the parent module's permission guard and workspace path; daily lists use localDateString and low-stock lists share isLowStockItem with the counters so drill-down records match their tiles.
+
 - Invoice emails use the registered React Email invoice template and dedicated send-invoice-email function; load invoice and recipient through the caller's session so standard and AI-written messages share one layout without trusting browser totals or recipients.
 
 - Turn fuel fill-ups use separate turn_daily_expenses rows on the same date, each with its own amount and odometer; preserve row order with created_at so reopening keeps fuel-trip calculations consistent.

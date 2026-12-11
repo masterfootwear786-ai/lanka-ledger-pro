@@ -17,6 +17,7 @@ import { useUserPermissions, type ModuleName } from '@/hooks/useUserPermissions'
 import { useWorkspaceStats } from '@/hooks/useWorkspaceStats';
 import { ActionTiles, type ActionTileItem } from '@/components/workspace/ActionTiles';
 import { ActivityFeed } from '@/components/workspace/ActivityFeed';
+import { SUMMARY_PATHS } from '@/lib/workspaceSummary';
 import { StatCard } from '@/components/workspace/StatCard';
 import { WorkspaceHero } from '@/components/workspace/WorkspaceHero';
 
@@ -141,6 +142,7 @@ export default function Office() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatCard
           label="Invoices today"
+          to={canView('sales', 'invoices') ? SUMMARY_PATHS['invoices'] : undefined}
           value={invoicesToday.count}
           icon={FileText}
           hint={`Worth ${invoicesToday.total.toLocaleString('en-LK', { maximumFractionDigits: 0 })}`}
@@ -148,6 +150,7 @@ export default function Office() {
         />
         <StatCard
           label="Orders today"
+          to={canView('sales', 'orders') ? SUMMARY_PATHS['orders'] : undefined}
           value={ordersToday}
           icon={ClipboardList}
           hint="New orders raised"
@@ -155,6 +158,7 @@ export default function Office() {
         />
         <StatCard
           label="Collections today"
+          to={canView('sales', 'receipts') ? SUMMARY_PATHS['collections'] : undefined}
           value={receiptsToday.count}
           icon={Receipt}
           tone="success"

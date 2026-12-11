@@ -1,5 +1,10 @@
 # Item size choice and mixed invoice headings
 
+# Summary tile detail pages
+- [x] Make invoice, order, collection and low-stock summary tiles open their matching details.
+- [x] Preserve workspace permissions and match today's dates and low-stock thresholds to the summary counts.
+- [x] Verify all four Sales links and counts while signed in, test daily lists with saved documents on their recorded dates, and check mobile width and stock search.
+
 # Fixed invoice email format
 - [x] Create a reusable branded invoice email with customer, dates, line items, totals and attachment notice.
 - [x] Route standard and reviewed AI invoice messages through the same template using saved invoice details.

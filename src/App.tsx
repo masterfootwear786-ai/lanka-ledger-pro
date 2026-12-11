@@ -71,6 +71,7 @@ import ActivityLog from "./pages/settings/ActivityLog";
 import MyActivity from "./pages/MyActivity";
 import Store from "./pages/Store";
 import Office from "./pages/Office";
+import SummaryDetails from "./pages/workspace/SummaryDetails";
 import AppUpdate from "./pages/settings/AppUpdate";
 import Profile from "./pages/Profile";
 import Communications from "./pages/Communications";
@@ -151,6 +152,10 @@ const App = () => (
                 <Route path="/reports" element={<ProtectedRoute><PermissionGuard module="reports"><Reports /></PermissionGuard></ProtectedRoute>} />
                 {/* Sales routes */}
                 <Route path="/sales/stock" element={<ProtectedRoute><PermissionGuard module="sales"><StockAvailability /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/sales/stock/low-stock" element={<ProtectedRoute><PermissionGuard module="sales"><SummaryDetails kind="low-stock" /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/sales/invoices/today" element={<ProtectedRoute><PermissionGuard module="sales" subModule="invoices"><SummaryDetails kind="invoices" /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/sales/orders/today" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders"><SummaryDetails kind="orders" /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/sales/receipts/today" element={<ProtectedRoute><PermissionGuard module="sales" subModule="receipts"><SummaryDetails kind="collections" /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/sales/orders" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders"><Orders /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/sales/orders/create" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders" permission="create"><CreateInvoice /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/sales/orders/edit/:id" element={<ProtectedRoute><PermissionGuard module="sales" subModule="orders" permission="edit"><CreateInvoice /></PermissionGuard></ProtectedRoute>} />
@@ -175,6 +180,7 @@ const App = () => (
                 <Route path="/purchasing/hot-selling" element={<ProtectedRoute><PermissionGuard module="purchasing"><HotSelling /></PermissionGuard></ProtectedRoute>} />
                 {/* Inventory routes */}
                 <Route path="/inventory/items" element={<ProtectedRoute><PermissionGuard module="inventory"><Items /></PermissionGuard></ProtectedRoute>} />
+                <Route path="/inventory/items/low-stock" element={<ProtectedRoute><PermissionGuard module="inventory"><SummaryDetails kind="low-stock" /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/stock" element={<ProtectedRoute><PermissionGuard module="inventory"><Stock /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/main-stock" element={<ProtectedRoute><PermissionGuard module="inventory"><MainStock /></PermissionGuard></ProtectedRoute>} />
                 <Route path="/inventory/lorry-stock" element={<ProtectedRoute><PermissionGuard module="inventory"><LorryStock /></PermissionGuard></ProtectedRoute>} />

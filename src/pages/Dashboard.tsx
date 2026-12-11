@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useWorkspaceStats } from "@/hooks/useWorkspaceStats";
 import { ActionTiles, type ActionTileItem } from "@/components/workspace/ActionTiles";
 import { ActivityFeed } from "@/components/workspace/ActivityFeed";
+import { SUMMARY_PATHS } from '@/lib/workspaceSummary';
 import { StatCard } from "@/components/workspace/StatCard";
 import { WorkspaceHero } from "@/components/workspace/WorkspaceHero";
 
@@ -130,6 +131,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatCard
           label="Invoices today"
+          to={true ? SUMMARY_PATHS['invoices'] : undefined}
           value={invoicesToday.count}
           icon={FileText}
           hint={`Worth ${invoicesToday.total.toLocaleString("en-LK", { maximumFractionDigits: 0 })}`}
@@ -137,6 +139,7 @@ export default function Dashboard() {
         />
         <StatCard
           label="Orders today"
+          to={true ? SUMMARY_PATHS['orders'] : undefined}
           value={ordersToday}
           icon={ClipboardList}
           hint="New orders raised"
@@ -144,6 +147,7 @@ export default function Dashboard() {
         />
         <StatCard
           label="Collections today"
+          to={true ? SUMMARY_PATHS['collections'] : undefined}
           value={receiptsToday.count}
           icon={Receipt}
           tone="success"
@@ -152,6 +156,7 @@ export default function Dashboard() {
         />
         <StatCard
           label="Low stock items"
+          to={true ? SUMMARY_PATHS['low-stock'] : undefined}
           value={items.lowStock}
           icon={Boxes}
           tone={items.lowStock > 0 ? "warning" : "success"}

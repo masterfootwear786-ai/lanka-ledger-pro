@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { localDateString, type ActivityEntry } from '@/lib/activityFeed';
+import { isLowStockItem } from '@/lib/workspaceSummary';
 
 export interface WorkspaceStats {
   invoicesToday: { count: number; total: number };
@@ -105,11 +106,7 @@ export const useWorkspaceStats = () => {
       (rows ?? []).reduce((total, row) => total + (Number(row[key]) || 0), 0);
 
     const itemList = items?.data ?? [];
-    const lowStock = itemList.filter(
-      (item: any) =>
-        item.track_inventory &&
-        Number(item.stock_quantity ?? 0) <= Number(item.low_stock_threshold ?? 0),
-    ).length;
+    const lowStock = itemList.filter(isLowStockItem).length;
 
     setStats({
       invoicesToday: { count: invoices?.data?.length ?? 0, total: sum(invoices?.data, 'grand_total') },
